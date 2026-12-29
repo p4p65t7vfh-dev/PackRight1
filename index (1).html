@@ -52,7 +52,82 @@
     .animate-in { animation: fadeInUp 0.28s ease-out forwards; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* PackRight visual refresh: clearer hierarchy, richer destination feel, and consistent controls */
+    :root {
+      --pr-ink: #10213b;
+      --pr-indigo: #5145d8;
+      --pr-teal: #0f9b83;
+      --pr-line: #e4eaf2;
+      --pr-shadow: 0 18px 45px rgba(24, 39, 75, .075);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+    body { color: var(--pr-ink); letter-spacing: -0.012em; }
+    ::selection { background: #d9f4ed; color: #123b39; }
+    .glass-header { background: rgba(10, 19, 39, .94); border-bottom-color: rgba(148,163,184,.18); }
+    header nav { scrollbar-width: none; }
+    .nav-tab { padding: .62rem .95rem; border: 1px solid transparent; white-space: nowrap; }
+    .nav-tab:hover { transform: translateY(-1px); }
+    .nav-tab.bg-indigo-600 { background: linear-gradient(135deg,#5b50e5,#4338ca); box-shadow: 0 5px 16px rgba(79,70,229,.28); }
+    main { padding-top: 2rem !important; padding-bottom: 4rem !important; }
+    .hero-gradient { border: 1px solid rgba(255,255,255,.12); background: radial-gradient(circle at 82% 18%,rgba(45,212,191,.24),transparent 28%), radial-gradient(circle at 12% 90%,rgba(99,102,241,.28),transparent 34%), linear-gradient(125deg,#101b35 0%,#24205a 54%,#07584e 100%); }
+    .hero-gradient:after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background-image: radial-gradient(rgba(255,255,255,.8) .7px,transparent .7px); background-size: 18px 18px; mask-image: linear-gradient(110deg,transparent 20%,#000 100%); }
+    .hero-gradient > .relative { position:relative; z-index:2; }
+    .hero-gradient h2 { letter-spacing:-.045em; }
+    .glass-card { border-color:rgba(218,226,238,.9); box-shadow: 0 5px 22px rgba(28,42,72,.045); }
+    .glass-card.rounded-2xl { border-radius: 1.25rem; }
+    .tab-panel > .glass-card, .tab-panel > div.glass-card { box-shadow:var(--pr-shadow); }
+    .tab-panel h3 { letter-spacing:-.035em; }
+    .card-hover { border:1px solid var(--pr-line); border-radius:1.1rem; background:linear-gradient(180deg,#fff 0%,#fbfdff 100%); }
+    .card-hover:hover { transform:translateY(-4px); box-shadow:0 18px 34px rgba(25,42,76,.11); border-color:#b9c5fa; }
+    button, a, select, input, textarea { -webkit-tap-highlight-color:transparent; }
+    button { letter-spacing:-.01em; }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid rgba(99,102,241,.35); outline-offset:2px; }
+    select, input:not([type=checkbox]), textarea { min-height:42px; }
+    select, input:not([type=checkbox]), textarea { border-color:#dce4ef; }
+    select:hover, input:not([type=checkbox]):hover, textarea:hover { border-color:#b8c5d8; }
+    .act-chip { padding:.55rem .95rem; }
+    #activityFilters .act-chip:focus-visible { outline-offset:3px; }
+    #thingsToDoGrid > *, #gearGrid > *, #staysGrid > *, #transitCards > *, #communityFeed > * { min-width:0; }
+    #thingsToDoGrid > *, #gearGrid > *, #staysGrid > *, #transitCards > * { border-radius:1.15rem; }
+    #dangerBadge { letter-spacing:.01em; }
+    #advisoryRefreshBtn:hover, #saveTripQuickBtn:hover, #bannerPlansBtn:hover { transform:translateY(-1px); }
+    #tab-assistant .hero-gradient, #tab-assistant > div:first-child { border-radius:1.5rem; }
+    #tab-builder input, #tab-community input, #tab-community textarea { background:#fff; }
+    #itineraryList > div { border:1px solid var(--pr-line); border-radius:1rem; background:#fff; padding:1rem; box-shadow:0 4px 14px rgba(28,42,72,.04); }
+    #savedTripsList > * { border-radius:.9rem; }
+    #plansModal > div, #exportModal > div { border:1px solid rgba(226,232,240,.8); box-shadow:0 28px 80px rgba(2,6,23,.28); }
+    .advisory-link, a.underline { text-underline-offset:3px; }
+    @media (min-width: 1024px) { main { padding-top:2.25rem !important; } .hero-gradient { padding:2rem 2.1rem !important; } }
+    @media (max-width: 640px) {
+      main { padding-left:1rem !important; padding-right:1rem !important; padding-top:1.1rem !important; }
+      .hero-gradient { border-radius:1.35rem; padding:1.15rem !important; }
+      .hero-gradient h2 { font-size:1.45rem; }
+      .glass-card { border-radius:1.05rem; }
+      header .h-16 { height:4.2rem; }
+      .nav-tab { padding:.58rem .78rem; font-size:11px; }
+    }
+    @media (max-width: 640px) {
+      #plansModal > div { max-height: 94vh; }
+      #plansModal .grid.grid-cols-1.md\\:grid-cols-2 { grid-template-columns: 1fr; }
+      #languageSelect { max-width: 118px; }
+      #savedTripsList article { width: 100%; }
+      #destinationPackingList label { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0 !important; }
+    #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; }
     @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+
+  <style>
+    @media print {
+      body * { visibility: hidden !important; }
+      #destinationPackingList, #destinationPackingList * { visibility: visible !important; }
+      #destinationPackingList { position: absolute; left: 0; top: 0; width: 100%; }
+      #destinationPackingList label { break-inside: avoid; border: 1px solid #ddd; }
+      #destinationPackingList input { appearance: auto; }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
@@ -77,6 +152,21 @@
         <span id="planStatus" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 border border-white/10 text-[11px] font-bold tracking-wide">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>FREE PLAN
         </span>
+        <label for="languageSelect" class="sr-only">Choose language</label>
+        <select id="languageSelect" aria-label="Choose language" title="Choose language" class="max-w-[112px] sm:max-w-none rounded-xl border border-white/15 bg-slate-900/80 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-emerald-300">
+          <option value="en">🌐 English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="ja">日本語</option>
+          <option value="zh-CN">中文（简体）</option>
+          <option value="ko">한국어</option>
+          <option value="ar">العربية</option>
+          <option value="ru">Русский</option>
+          <option value="hi">हिन्दी</option>
+        </select>
         <button id="openPlansBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-xs sm:text-sm font-semibold text-white transition-smooth">
           Plans
         </button>
@@ -108,9 +198,11 @@
   <div class="bg-amber-50/90 border-b border-amber-200/70 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 text-[11px] sm:text-xs text-amber-900">
       <span class="shrink-0">⚠️</span>
-      <span><strong>Travel Notice:</strong> Guidance is informational only — verify entry, customs, medication, driving, and drone laws with official government sources. All drafts stay locally in your browser (<code class="font-mono text-[10px] bg-amber-100/80 px-1 py-0.5 rounded">localStorage</code>).</span>
+      <span><strong>Travel Notice:</strong> Safety levels use the U.S. Department of State country advisory feed when available; they are not city scores or guarantees. Verify current entry, customs, medication, driving, health, and local safety information with official sources. All drafts stay locally in your browser (<code class="font-mono text-[10px] bg-amber-100/80 px-1 py-0.5 rounded">localStorage</code>).</span>
     </div>
   </div>
+
+  <div id="google_translate_element" class="sr-only" aria-hidden="true"></div>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
@@ -133,17 +225,27 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <span id="dangerBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help bg-emerald-500/20 text-emerald-200 border-emerald-400/30">
-              Low Risk (City) · 74.9/100
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dangerBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm bg-white/10 text-slate-100 border-white/20" aria-live="polite">
+                Checking official advisory…
+              </span>
+              <button id="advisoryRefreshBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold border border-white/20 bg-white/10 hover:bg-white/20 text-white transition-smooth">Refresh</button>
+            </div>
             <button id="saveTripQuickBtn" type="button" class="px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-emerald-300 text-xs font-bold shadow-md transition-smooth active:scale-95">
               + Save to My Trips
             </button>
           </div>
         </div>
 
-        <!-- Selector Bar -->
-        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-slate-900 shadow-lg grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
+        <!-- One destination powers every planning page. Typing offers matching countries, regions, and cities. -->
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-slate-900 shadow-lg space-y-3">
+          <div class="space-y-1">
+            <label for="globalDestinationSearch" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">Search or enter your destination</label>
+            <input id="globalDestinationSearch" type="search" list="destinationSuggestions" autocomplete="off" placeholder="Start typing a country or city..." class="w-full rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            <datalist id="destinationSuggestions"></datalist>
+            <p class="text-[11px] text-slate-500">Choose a suggestion to update Explore, Safety, Gear, Hotels, Transport, and your trip planner together.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
           <div class="md:col-span-3 space-y-1">
             <label for="regionFilter" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">1. Region</label>
             <select id="regionFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition-smooth">
@@ -172,8 +274,18 @@
             <label for="citySelect" id="cityFieldLabel" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">4. City</label>
             <select id="citySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition-smooth"></select>
           </div>
+          </div>
         </div>
+        <p id="advisoryMeta" class="text-[11px] text-slate-300" aria-live="polite">Travel advisory data is being checked against the U.S. Department of State. Countrywide advisory levels are not city safety scores.</p>
       </div>
+    </section>
+
+    <!-- Quick actions make the most-used planning tools easier to find. -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 no-print" aria-label="Quick travel actions">
+      <button type="button" data-quick-tab="builder" class="glass-card rounded-xl p-3 text-left hover:border-indigo-300 transition-smooth"><span class="text-lg">🗓️</span><strong class="block text-xs mt-1">Plan a trip</strong><span class="text-[10px] text-slate-500">Build your itinerary</span></button>
+      <button type="button" data-quick-tab="gear" class="glass-card rounded-xl p-3 text-left hover:border-indigo-300 transition-smooth"><span class="text-lg">🎒</span><strong class="block text-xs mt-1">What to pack</strong><span class="text-[10px] text-slate-500">Create your checklist</span></button>
+      <button type="button" data-quick-tab="explore" class="glass-card rounded-xl p-3 text-left hover:border-indigo-300 transition-smooth"><span class="text-lg">🌍</span><strong class="block text-xs mt-1">Explore places</strong><span class="text-[10px] text-slate-500">Find things to do</span></button>
+      <button type="button" id="quickSafetyBtn" class="glass-card rounded-xl p-3 text-left hover:border-indigo-300 transition-smooth"><span class="text-lg">🛡️</span><strong class="block text-xs mt-1">Check travel safety</strong><span class="text-[10px] text-slate-500">View official advisory</span></button>
     </section>
 
     <!-- Slim Upgrade Strip -->
@@ -182,14 +294,14 @@
         <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shrink-0">⭐</span>
         <div>
           <p class="text-xs sm:text-sm font-bold text-slate-900">Unlock unlimited trips &amp; 14-day AI itineraries</p>
-          <p class="text-[11px] text-slate-500">Start free forever — upgrade to Premium anytime.</p>
+          <p class="text-[11px] text-slate-500">Start free. Subscribe to Premium when you need more planning space.</p>
         </div>
       </div>
       <button id="bannerPlansBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-smooth">Compare Plans</button>
     </div>
 
     <!-- TAB 1: EXPLORE & THINGS TO DO -->
-    <section id="tab-explore" class="tab-panel animate-in space-y-5">
+    <section id="tab-explore" class="tab-panel hidden animate-in space-y-5">
       <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="max-w-2xl">
@@ -209,11 +321,22 @@
         </div>
       </div>
 
+      <div class="glass-card rounded-2xl p-4 space-y-2">
+        <h4 class="text-sm font-extrabold text-slate-900">Verify important travel information</h4>
+        <p class="text-xs text-slate-600">Travel rules can change. Confirm details with official sources before booking and again before departure.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold">
+          <a class="text-indigo-700 underline" href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener noreferrer">U.S. State Department advisories</a>
+          <a class="text-indigo-700 underline" href="https://wwwnc.cdc.gov/travel/notices" target="_blank" rel="noopener noreferrer">CDC travel health notices</a>
+          <a class="text-indigo-700 underline" href="https://www.iatatravelcentre.com/" target="_blank" rel="noopener noreferrer">IATA travel requirements</a>
+          <a class="text-indigo-700 underline" href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service</a>
+        </div>
+        <p id="sourceCheckedAt" class="text-[11px] text-slate-500">Official advisory status is checked when the page loads; see the destination advisory above for its publication date.</p>
+      </div>
       <div id="thingsToDoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- TAB 2: GEAR & LOCAL LAWS -->
-    <section id="tab-gear" class="tab-panel hidden animate-in space-y-6">
+    <section id="tab-gear" class="tab-panel animate-in space-y-6">
       <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -261,6 +384,37 @@
       </div>
 
       <div id="complianceAlertsBox" class="space-y-3"></div>
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-700">Complete destination packing list</span>
+            <h4 id="packingGuideTitle" class="text-lg font-extrabold text-slate-900">Everything to Pack for Your Destination</h4>
+            <p id="packingGuideIntro" class="text-xs text-slate-600 mt-1">A practical checklist based on your destination and trip length.</p>
+          </div>
+          <a id="packingWeatherLink" href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-700 underline">Check local weather</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <label class="text-xs font-semibold text-slate-700">How many days are you traveling?
+            <input id="packingDays" type="number" min="1" max="90" value="7" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" />
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Weather / season
+            <select id="packingSeason" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm">
+              <option value="auto">Use destination guidance</option><option value="hot">Hot / sunny</option><option value="cold">Cold / snowy</option><option value="rainy">Rainy / humid</option><option value="mild">Mild / changing</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-slate-700">Trip activities
+            <select id="packingActivity" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm">
+              <option value="all">General sightseeing</option><option value="beach">Beach / swimming</option><option value="outdoors">Hiking / outdoors</option><option value="business">Business / formal events</option><option value="winter">Winter activities</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="packingProgress" class="text-xs font-bold text-emerald-700" aria-live="polite">0 items packed</p>
+          <div class="flex gap-2"><button id="packingResetBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Reset checklist</button><button id="packingPrintBtn" type="button" class="text-xs font-bold px-3 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">Print packing list</button></div>
+        </div>
+        <div id="destinationPackingList" class="space-y-5"></div>
+        <p id="packingGuideNote" class="text-[11px] text-slate-500">Suggested items and quantities are a starting point. Check the local forecast, airline baggage rules, and official destination rules for medicines and restricted items.</p>
+      </div>
       <div id="gearGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
@@ -296,6 +450,13 @@
           <button id="clearItineraryBtn" type="button" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition-smooth">Clear Itinerary</button>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <label class="text-xs font-semibold text-slate-700">Trip name<input id="tripName" type="text" placeholder="My next trip" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" /></label>
+          <label class="text-xs font-semibold text-slate-700">Departure date<input id="tripStartDate" type="date" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" /></label>
+          <label class="text-xs font-semibold text-slate-700">Return date<input id="tripEndDate" type="date" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" /></label>
+          <label class="sm:col-span-3 text-xs font-semibold text-slate-700">Trip notes<textarea id="tripNotes" rows="2" placeholder="Reservations, reminders, travel companions, or other notes..." class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm"></textarea></label>
+          <button id="saveFullTripBtn" type="button" class="sm:col-span-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2.5">Save this complete trip</button>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <input id="itinDay" type="number" min="1" value="1" class="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm font-semibold outline-none" placeholder="Day #" />
           <input id="itinTitle" type="text" class="sm:col-span-7 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none" placeholder="e.g., Visit Senso-ji Temple, lunch at Ramen Street" />
@@ -365,6 +526,9 @@
     </section>
 
   </main>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-[11px] text-slate-500">
+    PackRight Global provides planning guidance, not legal, medical, or security guarantees. Destination examples and packing suggestions may not cover every location or traveler. Confirm current requirements with the linked official sources.
+  </footer>
 
   <!-- Subscription Plans Modal -->
   <div id="plansModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 no-print">
@@ -407,16 +571,33 @@
               <li>✓ Unlimited itinerary items</li>
               <li>✓ Extended trip suggestions up to 14 days</li>
               <li>✓ More room to organize multiple trips</li>
-              <li>✓ Priority access to future planning features</li>
             </ul>
           </div>
-          <button id="choosePremiumBtn" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 py-3 text-sm font-bold text-white shadow-md transition-smooth">Choose Premium</button>
+          <button id="choosePremiumBtn" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 py-3 text-sm font-bold text-white shadow-md transition-smooth">Subscribe to Premium</button>
         </div>
       </div>
-      <div class="mx-6 mb-6 sm:mx-8 sm:mb-8 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
-        <strong>Prototype notice:</strong> Plan selection is a preview only. No payment is collected and no subscription is activated.
+      <div class="mx-6 mb-6 sm:mx-8 sm:mb-8 rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="billingAccountStatus" class="text-xs text-slate-600" aria-live="polite">Sign in with your email to subscribe and manage your membership.</p>
+          <button id="manageSubscriptionBtn" type="button" class="hidden text-xs font-bold text-indigo-700 underline">Manage / cancel subscription</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+          <label class="text-xs font-semibold text-slate-700">Email address for your PackRight account
+            <input id="billingEmail" type="email" autocomplete="email" placeholder="you@example.com" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm" />
+          </label>
+          <button id="billingSignInBtn" type="button" class="self-end rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold text-white">Email me a sign-in link</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-end">
+          <label class="text-xs font-semibold text-slate-700">Billing frequency
+            <select id="billingCycle" class="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm">
+              <option value="monthly">Monthly — $7.99</option><option value="yearly">Yearly — $59.99</option>
+            </select>
+          </label>
+          <span class="text-[11px] text-slate-500">Secure payment handled by Stripe.</span>
+        </div>
+        <p id="planMessage" class="hidden text-sm font-semibold text-center text-slate-700" role="status" aria-live="polite"></p>
+        <p class="text-[11px] text-slate-500">Subscriptions renew automatically until canceled. You can manage or cancel through the billing portal. Final taxes, renewal date, and terms are shown by Stripe before payment.</p>
       </div>
-      <p id="planMessage" class="hidden px-6 pb-6 text-sm font-semibold text-center text-emerald-700"></p>
     </div>
   </div>
 
@@ -440,12 +621,51 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // Google Translate supplies its currently supported language list. The
+    // selector mirrors that list instead of limiting visitors to a hand-picked set.
+    function syncPackRightLanguages() {
+      const combo = document.querySelector('#google_translate_element select.goog-te-combo');
+      const selector = document.getElementById('languageSelect');
+      if (!combo || !selector) return false;
+      const saved = localStorage.getItem('packrightLanguage') || 'en';
+      const options = Array.from(combo.options).filter(option => option.value);
+      selector.innerHTML = '';
+      const english = document.createElement('option'); english.value = 'en'; english.textContent = 'English'; selector.appendChild(english);
+      options.forEach(option => {
+        if (option.value === 'en') return;
+        const item = document.createElement('option'); item.value = option.value; item.textContent = option.textContent.trim(); selector.appendChild(item);
+      });
+      selector.value = Array.from(selector.options).some(o => o.value === saved) ? saved : 'en';
+      if (selector.value !== 'en' && combo.value !== selector.value) { combo.value = selector.value; combo.dispatchEvent(new Event('change')); }
+      return true;
+    }
+    function googleTranslateElementInit() {
+      if (!(window.google && google.translate && google.translate.TranslateElement)) return;
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts++;
+        if (syncPackRightLanguages() || attempts >= 30) clearInterval(timer);
+      }, 300);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const selector = document.getElementById('languageSelect');
+      if (!selector) return;
+      selector.addEventListener('change', () => {
+        const language = selector.value || 'en';
+        localStorage.setItem('packrightLanguage', language);
+        const combo = document.querySelector('#google_translate_element select.goog-te-combo');
+        if (combo) { combo.value = language; combo.dispatchEvent(new Event('change')); }
+        else if (language === 'en') location.reload();
+      });
+    });
+
     const COUNTRIES_DB = [
       {
         code: 'JP', region: 'Asia', name: 'Japan', flag: '🇯🇵',
         plug: 'Type A / B', voltage: '100V', tapWaterSafe: true,
-        dangerLevel: 1, dangerReason: 'Normal precautions — watch for earthquakes/tsunamis & nightlife scams', dangerUpdated: 'Nov 30, 2026',
         vibe: ['culture', 'city'],
         culture: 'Blend of ancient shrines, precision transit, world-class dining, and safe walkable neighborhoods.',
         transportTip: 'Use a Suica/Pasmo IC card (or Apple Wallet) for subways and trains. Buy a regional pass for intercity shinkansen.',
@@ -466,7 +686,6 @@
       {
         code: 'ES', region: 'Europe', name: 'Spain', flag: '🇪🇸',
         plug: 'Type C / F', voltage: '230V', tapWaterSafe: true,
-        dangerLevel: 2, dangerReason: 'Terrorism (T) & Unrest (U); Ceuta is Level 3', dangerUpdated: 'Aug 1, 2026',
         vibe: ['culture', 'beach', 'city'],
         culture: 'Vibrant plazas, late-night dining, Gaudi architecture, flamenco, and Mediterranean coastlines.',
         transportTip: 'High-speed AVE/Iryo trains connect major cities smoothly. In cities, metro and walking cover almost everything.',
@@ -486,7 +705,6 @@
       {
         code: 'US', region: 'North America', name: 'United States', flag: '🇺🇸',
         plug: 'Type A / B', voltage: '120V', tapWaterSafe: true,
-        dangerLevel: 0, dangerReason: 'U.S. State Dept. does not rate domestic travel', dangerUpdated: 'Domestic',
         vibe: ['city', 'beach', 'nature'],
         culture: 'Diverse regional cities spanning world-class museums, national parks, beaches, and food scenes.',
         transportTip: 'Metro/subway works great in DC, NYC, and Chicago; rideshare or rental cars help in coastal and spread-out cities.',
@@ -506,7 +724,6 @@
       {
         code: 'IS', region: 'Europe', name: 'Iceland', flag: '🇮🇸',
         plug: 'Type C / F', voltage: '230V', tapWaterSafe: true,
-        dangerLevel: 1, dangerReason: 'Normal precautions — volcanic terrain & weather hazards', dangerUpdated: 'May 5, 2026',
         vibe: ['nature'],
         culture: 'Volcanic landscapes, geothermal lagoons, waterfalls, Northern Lights, and friendly Nordic design.',
         transportTip: 'Public transit is limited outside Reykjavik; a rental car is ideal for the Ring Road. Check road.is daily.',
@@ -526,7 +743,6 @@
       {
         code: 'TH', region: 'Asia', name: 'Thailand', flag: '🇹🇭',
         plug: 'Type A / B / C / O', voltage: '220V', tapWaterSafe: false,
-        dangerLevel: 2, dangerReason: 'Verify latest regional advisories on travel.state.gov', dangerUpdated: 'Check Official Feed',
         vibe: ['beach', 'culture'],
         culture: 'Ornate temples, bustling night markets, world-famous street food, and tropical island escapes.',
         transportTip: 'Use Grab or Bolt for transparent rideshare prices. BTS Skytrain and MRT beat Bangkok traffic.',
@@ -547,7 +763,6 @@
       {
         code: 'BR', region: 'South America', name: 'Brazil', flag: '🇧🇷',
         plug: 'Type C / N', voltage: '127V / 220V', tapWaterSafe: false,
-        dangerLevel: 2, dangerReason: 'Crime & occasional unrest', dangerUpdated: '2026',
         vibe: ['beach', 'city', 'nature'],
         culture: 'Vibrant music, samba, dramatic coastal peaks, football culture, and warm hospitality.',
         transportTip: 'Use Uber or licensed taxis—especially at night. Metro is reliable in central zones during the day.',
@@ -567,7 +782,6 @@
       {
         code: 'AU', region: 'Oceania', name: 'Australia', flag: '🇦🇺',
         plug: 'Type I', voltage: '230V', tapWaterSafe: true,
-        dangerLevel: 1, dangerReason: 'Normal precautions', dangerUpdated: '2026',
         vibe: ['beach', 'nature', 'city'],
         culture: 'Laid-back coastal living, specialty coffee culture, iconic wildlife, and the Great Barrier Reef.',
         transportTip: 'Tap-to-pay works on Sydney ferries, trains, and buses. Renting a car is ideal for scenic coastal drives.',
@@ -586,7 +800,6 @@
       {
         code: 'AE', region: 'Middle East', name: 'United Arab Emirates', flag: '🇦🇪',
         plug: 'Type G', voltage: '230V', tapWaterSafe: true,
-        dangerLevel: 3, dangerReason: 'Regional conflict risk — Reconsider Travel', dangerUpdated: '2026',
         vibe: ['city', 'beach'],
         culture: 'Futuristic skylines, luxury shopping, desert dunes, and traditional souks.',
         transportTip: 'The Dubai Metro is fast, affordable, and air-conditioned. Careem and Uber work everywhere.',
@@ -606,7 +819,6 @@
       {
         code: 'ZA', region: 'Africa', name: 'South Africa', flag: '🇿🇦',
         plug: 'Type D / M / N', voltage: '230V', tapWaterSafe: true,
-        dangerLevel: 2, dangerReason: 'Verify latest advisories on travel.state.gov', dangerUpdated: 'Check Official Feed',
         vibe: ['nature', 'beach'],
         culture: 'Dramatic mountain coastlines, world-renowned wildlife safaris, vineyards, and diverse cuisine.',
         transportTip: 'Use Uber in cities and avoid walking alone after dark in unfamiliar districts. Rentals are great for the Garden Route.',
@@ -640,7 +852,7 @@
           { code: 'US-FL', name: 'Florida', cities: ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Key West'] },
           { code: 'US-GA', name: 'Georgia', cities: ['Atlanta', 'Savannah', 'Augusta', 'Athens'] },
           { code: 'US-HI', name: 'Hawaii', cities: ['Honolulu', 'Kailua-Kona', 'Hilo', 'Lahaina'] },
-          { code: 'US-ID', name: 'Idaho', cities: ['Boise', 'Coeur d'Alene', 'Idaho Falls', 'Sun Valley'] },
+          { code: 'US-ID', name: 'Idaho', cities: ['Boise', "Coeur d'Alene", 'Idaho Falls', 'Sun Valley'] },
           { code: 'US-IL', name: 'Illinois', cities: ['Chicago', 'Springfield', 'Naperville', 'Rockford'] },
           { code: 'US-IN', name: 'Indiana', cities: ['Indianapolis', 'Fort Wayne', 'South Bend', 'Bloomington'] },
           { code: 'US-IA', name: 'Iowa', cities: ['Des Moines', 'Iowa City', 'Cedar Rapids', 'Davenport'] },
@@ -792,47 +1004,6 @@
       }
     };
 
-    const CITY_SAFETY = {
-      'Tokyo': { score: 74.9, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 74.9/100' },
-      'Osaka': { score: 67.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 67.0/100' },
-      'Madrid': { score: 71.3, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 71.3/100' },
-      'San Sebastián': { score: 69.5, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 69.5/100' },
-      'Málaga': { score: 69.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 69.0/100' },
-      'Alicante': { score: 66.0, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 66.0/100' },
-      'Valencia': { score: 65.3, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 65.3/100' },
-      'Seville': { score: 64.6, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.6/100' },
-      'Palma de Mallorca': { score: 64.3, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.3/100' },
-      'Reykjavik': { score: 76.0, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 76.0/100' },
-      'Chiang Mai': { score: 77.9, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 77.9/100' },
-      'Bangkok': { score: 61.8, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.8/100' },
-      'Rio de Janeiro': { score: 24.6, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 24.6/100' },
-      'Fortaleza': { score: 24.1, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 24.1/100' },
-      'Salvador': { score: 23.5, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 23.5/100' },
-      'Canberra': { score: 71.8, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 71.8/100' },
-      'Adelaide': { score: 66.8, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.8/100' },
-      'Hobart': { score: 66.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.0/100' },
-      'Sydney': { score: 66.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.0/100' },
-      'Brisbane': { score: 61.8, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.8/100' },
-      'Abu Dhabi': { score: 88.9, tier: 1, note: 'Local crime very low (Numbeo 2026: 88.9/100) — check geopolitical advisory' },
-      'Sharjah': { score: 84.5, tier: 1, note: 'Local crime very low (Numbeo 2026: 84.5/100) — check geopolitical advisory' },
-      'Dubai': { score: 83.9, tier: 1, note: 'Local crime very low (Numbeo 2026: 83.9/100) — check geopolitical advisory' },
-      'Cape Town': { score: 26.4, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 26.4/100' },
-      'Durban': { score: 19.5, tier: 4, note: 'Severe caution — Numbeo 2026 Safety Index: 19.5/100' },
-      'Johannesburg': { score: 19.2, tier: 4, note: 'Severe caution — Numbeo 2026 Safety Index: 19.2/100' },
-      'Virginia Beach': { score: 78.0, tier: 1, note: 'America’s safest big city (SmartAsset 2026)' },
-      'Honolulu': { score: 74.0, tier: 1, note: 'Top 5 safest U.S. big city (SmartAsset 2026)' },
-      'Salt Lake City': { score: 64.1, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.1/100' },
-      'Madison': { score: 63.5, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 63.5/100' },
-      'Boise': { score: 61.6, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.6/100' },
-      'Pittsburgh': { score: 61.4, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.4/100' },
-      'San Diego': { score: 60.4, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 60.4/100' },
-      'Houston': { score: 35.0, tier: 3, note: 'Higher crime cost per resident (MoneyGeek 2026)' },
-      'Chicago': { score: 38.0, tier: 3, note: 'Higher crime cost per resident (MoneyGeek 2026)' },
-      'Memphis': { score: 20.0, tier: 4, note: 'Ranked least safe U.S. big city (SmartAsset 2026)' },
-      'Birmingham': { score: 20.0, tier: 4, note: 'Highest crime cost per resident (MoneyGeek 2026)' },
-      'Baltimore': { score: 28.9, tier: 4, note: 'Numbeo 2026 Safety Index: 28.87/100 (Crime 71.13) — varies heavily by neighborhood' }
-    };
-
     const GEAR_SLOTS = [
       { id: 'adapter', icon: '🔌', name: { necessity: 'Single-Region Plug Adapter', budget: 'Universal USB-C Travel Adapter', comfort: 'GaN 65W Dual-Voltage Charger' }, price: { necessity: 9, budget: 24, comfort: 58 }, oz: { necessity: 1.8, budget: 4.2, comfort: 6.1 } },
       { id: 'powerbank', icon: '🔋', name: { necessity: '5,000mAh Pocket Power Bank', budget: '10,000mAh Slim PD Power Bank', comfort: '20,000mAh Fast-Charge Pack' }, price: { necessity: 16, budget: 29, comfort: 65 }, oz: { necessity: 4.5, budget: 6.8, comfort: 12.2 } },
@@ -886,6 +1057,127 @@
     };
 
     const STORAGE_KEY = 'packright_superapp_v1';
+    const ADVISORY_API_URL = 'https://cadataapi.state.gov/api/TravelAdvisories';
+    const OFFICIAL_ADVISORY_INDEX_URL = 'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html';
+    const CDC_TRAVEL_NOTICES_URL = 'https://wwwnc.cdc.gov/travel/notices';
+    let officialAdvisories = new Map();
+    let advisoryLoadState = 'loading';
+    let advisoryLastChecked = null;
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>\"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function normalizeCountryName(value) {
+      return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+    }
+
+    function advisoryForCountry(country) {
+      if (!country || country.code === 'US') return null;
+      const aliases = {
+        'United Arab Emirates': ['unitedarabemirates', 'uae'],
+        'South Korea': ['southkorea', 'republicofkorea'],
+        'North Korea': ['northkorea', 'democraticpeoplesrepublicofkorea'],
+        'Czech Republic': ['czechrepublic', 'czechia']
+      };
+      const keys = [normalizeCountryName(country.name), ...(aliases[country.name] || [])];
+      for (const [key, item] of officialAdvisories.entries()) {
+        if (keys.includes(key)) return item;
+      }
+      return null;
+    }
+
+    async function refreshOfficialAdvisories() {
+      const badge = document.getElementById('dangerBadge');
+      const refreshBtn = document.getElementById('advisoryRefreshBtn');
+      advisoryLoadState = 'loading';
+      if (badge) {
+        badge.textContent = 'Checking official advisory…';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm bg-white/10 text-slate-100 border-white/20';
+      }
+      if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.textContent = 'Checking…'; }
+      renderAdvisoryBadge();
+      try {
+        const response = await fetch(ADVISORY_API_URL, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error(`Official advisory feed returned ${response.status}`);
+        const payload = await response.json();
+        const rows = Array.isArray(payload) ? payload : (payload.advisories || payload.data || payload.results || payload.TravelAdvisories || payload.travelAdvisories || payload.items || []);
+        if (!Array.isArray(rows) || rows.length < 100) throw new Error('The official advisory feed returned an incomplete response.');
+        const next = new Map();
+        rows.forEach(row => {
+          const countryName = row.country || row.countryName || row.country_name || row.name || row.destination || row.Country;
+          const levelMatch = String(row.title || row.Title || row.level_label || row.levelText || '').match(/Level\s*([1-4])/i);
+          const level = Number(row.level ?? row.Level ?? row.advisoryLevel ?? row.advisory_level ?? row.LEVEL_ ?? (levelMatch && levelMatch[1]));
+          if (!countryName || !Number.isInteger(level) || level < 1 || level > 4) return;
+          const key = normalizeCountryName(countryName);
+          next.set(key, {
+            country: countryName,
+            level,
+            label: row.level_label || row.levelText || row.level_text || row.advisoryLevelText || row.LEVEL_TEXT || '',
+            title: row.title || row.Title || `${countryName} — Level ${level}`,
+            summary: row.summary || row.advisoryMessage || row.message || row.SUMMARY || '',
+            updated: row.updated || row.lastUpdated || row.updatedDate || row.published || row.date || row.DATE || row.ADVISE_DATE || '',
+            url: [row.url, row.URL, row.advisoryUrl].find(value => typeof value === 'string' && value.startsWith('https://travel.state.gov/')) || OFFICIAL_ADVISORY_INDEX_URL
+          });
+        });
+        if (next.size < 100) throw new Error('The official advisory feed could not be read completely.');
+        officialAdvisories = next;
+        advisoryLoadState = 'loaded';
+        advisoryLastChecked = new Date();
+      } catch (error) {
+        console.warn('PackRight Global could not refresh the official travel advisory feed:', error);
+        advisoryLoadState = 'error';
+      } finally {
+        if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.textContent = 'Refresh'; }
+        renderAll();
+      }
+    }
+
+    function renderAdvisoryBadge() {
+      const badge = document.getElementById('dangerBadge');
+      const meta = document.getElementById('advisoryMeta');
+      if (!badge || !meta) return;
+      const country = currentCountry();
+      if (country.code === 'US') {
+        badge.textContent = 'Domestic travel · No State Dept. rating';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm bg-white/10 text-slate-100 border-white/20';
+        badge.title = 'The U.S. Department of State issues travel advisories for international destinations, not U.S. cities.';
+        meta.innerHTML = `Domestic city safety varies by neighborhood and current conditions. PackRight does not assign unsupported city danger scores. Check <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${CDC_TRAVEL_NOTICES_URL}">CDC travel health notices</a> for health alerts.`;
+        return;
+      }
+      const item = advisoryForCountry(country);
+      const styles = {
+        1: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+        2: 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+        3: 'bg-orange-500/20 text-orange-200 border-orange-400/40',
+        4: 'bg-rose-500/25 text-rose-200 border-rose-400/40'
+      };
+      const labels = { 1: 'Exercise Normal Precautions', 2: 'Exercise Increased Caution', 3: 'Reconsider Travel', 4: 'Do Not Travel' };
+      if (item) {
+        const checkedLabel = advisoryLastChecked ? ` · Checked by PackRight: ${advisoryLastChecked.toLocaleString()}` : '';
+        const checkedNode = document.getElementById('sourceCheckedAt');
+        if (checkedNode) checkedNode.textContent = `Official advisory publication date: ${item.updated ? new Date(item.updated).toLocaleDateString() : 'not supplied'}${checkedLabel}. This is a countrywide advisory, not a city score.`;
+        badge.textContent = `Level ${item.level} — ${labels[item.level]}`;
+        badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm ${styles[item.level]}`;
+        badge.title = item.summary || item.title;
+        const updated = item.updated ? new Date(item.updated).toLocaleDateString() : 'date not supplied';
+        meta.innerHTML = `Official U.S. Department of State country advisory · Updated: ${escapeHTML(updated)} · Countrywide rating, not a city-level score. <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${escapeHTML(item.url)}">Read official advisory</a> · <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${CDC_TRAVEL_NOTICES_URL}">CDC health notices</a>`;
+      } else if (advisoryLoadState === 'loading') {
+        badge.textContent = 'Checking official advisory…';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm bg-white/10 text-slate-100 border-white/20';
+        meta.innerHTML = `Connecting to the official U.S. Department of State advisory feed. No rating is guessed. You can also check <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${CDC_TRAVEL_NOTICES_URL}">CDC travel health notices</a>.`;
+      } else {
+        badge.textContent = 'Official advisory unavailable';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm bg-white/10 text-slate-100 border-white/20';
+        meta.innerHTML = `PackRight could not retrieve a current advisory, so no danger level is guessed. Check the <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${OFFICIAL_ADVISORY_INDEX_URL}">official State Department advisory page</a> and <a class="underline font-bold" target="_blank" rel="noopener noreferrer" href="${CDC_TRAVEL_NOTICES_URL}">CDC travel health notices</a>.`;
+      }
+    }
     const state = {
       region: 'All',
       countryCode: 'JP',
@@ -904,6 +1196,30 @@
       plan: 'free'
     };
 
+    // Premium access is never stored in localStorage. It is confirmed by the
+    // authenticated billing-status endpoint, which is updated by Stripe webhooks.
+    const billingState = { client: null, user: null, status: 'free', customerId: null, configured: false };
+    function isPremium() { return billingState.status === 'active' || billingState.status === 'trialing'; }
+
+    function openPlans() {
+      const modal = document.getElementById('plansModal');
+      if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    }
+
+    function closePlans() {
+      const modal = document.getElementById('plansModal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    }
+
+    function updatePlanStatus() {
+      const badge = document.getElementById('planStatus');
+      if (badge) badge.textContent = isPremium() ? '✦ PREMIUM' : 'FREE PLAN';
+      const accountLabel = document.getElementById('billingAccountStatus');
+      if (accountLabel) accountLabel.textContent = billingState.user ? `Signed in as ${billingState.user.email || 'your account'} · ${isPremium() ? 'Premium active' : 'Free plan'}` : 'Sign in with your email to subscribe and manage your membership.';
+      const portalBtn = document.getElementById('manageSubscriptionBtn');
+      if (portalBtn) portalBtn.classList.toggle('hidden', !billingState.user || !billingState.customerId);
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -913,7 +1229,15 @@
         if (parsed.itinerary) state.itinerary = parsed.itinerary;
         if (parsed.community) state.community = parsed.community;
         if (parsed.owned) state.owned = parsed.owned;
-        if (parsed.plan === 'free' || parsed.plan === 'premium') state.plan = parsed.plan;
+        state.plan = 'free'; // Ignore legacy local-only Premium preview flags.
+        if (typeof parsed.countryCode === 'string' && COUNTRIES_DB.some(c => c.code === parsed.countryCode)) state.countryCode = parsed.countryCode;
+        if (typeof parsed.subdivisionCode === 'string') state.subdivisionCode = parsed.subdivisionCode;
+        if (typeof parsed.city === 'string') state.city = parsed.city;
+        if (['necessity', 'budget', 'comfort'].includes(parsed.tier)) state.tier = parsed.tier;
+        if (typeof parsed.drone === 'boolean') state.drone = parsed.drone;
+        if (typeof parsed.meds === 'boolean') state.meds = parsed.meds;
+        if (typeof parsed.car === 'boolean') state.car = parsed.car;
+        if (typeof parsed.region === 'string') state.region = parsed.region;
       } catch (e) {}
     }
 
@@ -924,7 +1248,14 @@
           itinerary: state.itinerary,
           community: state.community,
           owned: state.owned,
-          plan: state.plan
+          countryCode: state.countryCode,
+          subdivisionCode: state.subdivisionCode,
+          city: state.city,
+          tier: state.tier,
+          drone: state.drone,
+          meds: state.meds,
+          car: state.car,
+          region: state.region
         }));
       } catch (e) {}
     }
@@ -933,94 +1264,286 @@
       return COUNTRIES_DB.find(c => c.code === state.countryCode) || COUNTRIES_DB[0];
     }
 
-    function currentPackingList(countryCode) {
-      return COUNTRY_PACKING[countryCode] || GEAR_SLOTS;
-    }
-
-    function currentSubdivisionConfig() {
-      return SUBDIVISIONS[state.countryCode] || null;
-    }
-
+    // Destination selector helpers. These were missing from the supplied file,
+    // which caused the page to stop during its first render.
     function currentSubdivision() {
-      const cfg = currentSubdivisionConfig();
-      if (!cfg) return null;
-      return cfg.items.find(item => item.code === state.subdivisionCode) || cfg.items[0];
+      const cfg = SUBDIVISIONS[state.countryCode];
+      return cfg?.items?.find(item => item.code === state.subdivisionCode) || null;
     }
 
-    function activeCity() { return state.city; }
+    function activeCity() {
+      const select = document.getElementById('citySelect');
+      return select?.value || state.city || currentSubdivision()?.cities?.[0] || currentCountry().name;
+    }
 
     function activeLocationLabel() {
-      const c = currentCountry();
-      const sub = currentSubdivision();
-      return sub ? `${activeCity()}, ${sub.name}, ${c.name}` : `${activeCity()}, ${c.name}`;
+      const country = currentCountry();
+      const subdivision = currentSubdivision();
+      const city = activeCity();
+      if (country.code === 'US') return `${city}, ${subdivision?.name || 'United States'}, USA`;
+      return `${city}, ${country.name}`;
+    }
+
+    function destinationEntries() {
+      const entries = [];
+      COUNTRIES_DB.forEach(country => {
+        entries.push({ label: `${country.name}`, countryCode: country.code, region: country.region, city: country.capital || country.name });
+        const cfg = SUBDIVISIONS[country.code];
+        (cfg?.items || []).forEach(item => {
+          (item.cities || [item.name]).forEach(city => entries.push({ label: `${city}, ${item.name}, ${country.name}`, countryCode: country.code, region: country.region, subdivisionCode: item.code, city }));
+        });
+      });
+      return entries;
+    }
+
+    function refreshDestinationSuggestions() {
+      const list = document.getElementById('destinationSuggestions');
+      if (!list) return;
+      const entries = destinationEntries();
+      list.innerHTML = entries.map(entry => `<option value="${escapeHTML(entry.label)}"></option>`).join('');
+    }
+
+    function applyDestinationSearch(value) {
+      const query = normalizeCountryName(value);
+      if (!query) return false;
+      const entries = destinationEntries();
+      const match = entries.find(entry => normalizeCountryName(entry.label) === query)
+        || entries.find(entry => normalizeCountryName(entry.label).startsWith(query))
+        || entries.find(entry => normalizeCountryName(entry.label).includes(query));
+      if (!match) return false;
+      state.countryCode = match.countryCode;
+      state.region = match.region;
+      state.subdivisionCode = match.subdivisionCode || '';
+      state.city = match.city;
+      const region = document.getElementById('regionFilter');
+      if (region) region.value = state.region;
+      populateCountries();
+      saveState();
+      renderAll();
+      const search = document.getElementById('globalDestinationSearch');
+      if (search) search.value = match.label;
+      return true;
+    }
+
+    function attachInputSuggestions() {
+      const suggestions = {
+        tripName: ['Vacation', 'Family trip', 'Weekend getaway', 'Business trip', 'Solo travel'],
+        itinTitle: ['Visit a local attraction', 'Try local food', 'Explore a neighborhood', 'Visit a museum', 'Take a day trip', 'Check in to hotel', 'Travel to airport'],
+        commAuthor: ['Traveler', 'Local guide', 'Solo traveler'],
+        billingEmail: []
+      };
+      Object.entries(suggestions).forEach(([id, values]) => {
+        const input = document.getElementById(id);
+        if (!input || !values.length) return;
+        const listId = `${id}Suggestions`;
+        let list = document.getElementById(listId);
+        if (!list) { list = document.createElement('datalist'); list.id = listId; document.body.appendChild(list); }
+        list.innerHTML = values.map(value => `<option value="${escapeHTML(value)}"></option>`).join('');
+        input.setAttribute('list', listId);
+      });
     }
 
     function populateCountries() {
-      const sel = document.getElementById('countrySelect');
-      const list = state.region === 'All' ? COUNTRIES_DB : COUNTRIES_DB.filter(c => c.region === state.region);
-      sel.innerHTML = list.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
-      if (!list.find(c => c.code === state.countryCode)) state.countryCode = list[0].code;
-      sel.value = state.countryCode;
+      const select = document.getElementById('countrySelect');
+      if (!select) return;
+      const matches = COUNTRIES_DB.filter(country => state.region === 'All' || country.region === state.region);
+      if (!matches.some(country => country.code === state.countryCode)) {
+        state.countryCode = matches[0]?.code || COUNTRIES_DB[0].code;
+        state.subdivisionCode = '';
+        state.city = '';
+      }
+      select.innerHTML = matches.map(country => `<option value="${country.code}">${country.flag} ${country.name}</option>`).join('');
+      select.value = state.countryCode;
       populateSubdivisionsAndCities();
     }
 
     function populateSubdivisionsAndCities() {
-      const cfg = currentSubdivisionConfig();
-      const subWrap = document.getElementById('subdivisionFieldWrap');
-      const subLabel = document.getElementById('subdivisionFieldLabel');
-      const subSel = document.getElementById('subdivisionSelect');
-      const cityWrap = document.getElementById('cityFieldWrap');
+      const country = currentCountry();
+      const cfg = SUBDIVISIONS[country.code];
+      const subdivisionWrap = document.getElementById('subdivisionFieldWrap');
+      const subdivisionLabel = document.getElementById('subdivisionFieldLabel');
+      const subdivisionSelect = document.getElementById('subdivisionSelect');
+      const citySelect = document.getElementById('citySelect');
       const cityLabel = document.getElementById('cityFieldLabel');
-      const citySel = document.getElementById('citySelect');
+      if (!subdivisionSelect || !citySelect) return;
 
-      if (cfg) {
-        subWrap.classList.remove('hidden');
-        cityWrap.className = 'md:col-span-3 space-y-1';
-        subLabel.textContent = cfg.label;
-        cityLabel.textContent = '4. City';
-        subSel.innerHTML = cfg.items.map(item => `<option value="${item.code}">${item.name}</option>`).join('');
-        if (!cfg.items.find(item => item.code === state.subdivisionCode)) {
-          state.subdivisionCode = state.countryCode === 'US' && cfg.items.find(i => i.code === 'US-MD')
-            ? 'US-MD'
-            : cfg.items[0].code;
-        }
-        subSel.value = state.subdivisionCode;
-        const sub = currentSubdivision();
-        citySel.innerHTML = sub.cities.map(city => `<option value="${city}">${city}</option>`).join('');
-        if (!sub.cities.includes(state.city)) state.city = sub.cities[0];
-        citySel.value = state.city;
+      if (cfg?.items?.length) {
+        subdivisionWrap?.classList.remove('hidden');
+        if (subdivisionLabel) subdivisionLabel.textContent = cfg.label;
+        const items = cfg.items;
+        if (!items.some(item => item.code === state.subdivisionCode)) state.subdivisionCode = items[0].code;
+        subdivisionSelect.innerHTML = items.map(item => `<option value="${item.code}">${item.name}</option>`).join('');
+        subdivisionSelect.value = state.subdivisionCode;
+        const selected = items.find(item => item.code === state.subdivisionCode) || items[0];
+        const cities = selected.cities || [selected.name];
+        if (!cities.includes(state.city)) state.city = cities[0];
+        citySelect.innerHTML = cities.map(city => `<option value="${city.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}">${city}</option>`).join('');
+        citySelect.value = state.city;
+        if (cityLabel) cityLabel.textContent = '4. City';
       } else {
-        subWrap.classList.add('hidden');
-        cityWrap.className = 'md:col-span-6 space-y-1';
-        cityLabel.textContent = '3. City';
-        citySel.innerHTML = '';
+        subdivisionWrap?.classList.add('hidden');
+        state.subdivisionCode = '';
+        const city = country.capital || country.name;
+        state.city = city;
+        citySelect.innerHTML = `<option value="${city}">${city}</option>`;
+        citySelect.value = city;
+        if (cityLabel) cityLabel.textContent = '3. City';
       }
     }
 
-    function isPremium() { return state.plan === 'premium'; }
-
-    function updatePlanStatus() {
-      const status = document.getElementById('planStatus');
-      if (!status) return;
-      status.innerHTML = isPremium()
-        ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-300"></span>PREMIUM PLAN'
-        : '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>FREE PLAN';
-      status.className = isPremium()
-        ? 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold tracking-wide'
-        : 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 border border-white/10 text-[11px] font-bold tracking-wide';
+    function currentPackingList(countryCode) {
+      return COUNTRY_PACKING[countryCode] || GEAR_SLOTS;
     }
 
-    function openPlans() {
-      const modal = document.getElementById('plansModal');
-      modal.classList.remove('hidden'); modal.classList.add('flex');
-      document.getElementById('planMessage').classList.add('hidden');
-      document.getElementById('choosePremiumBtn').textContent = isPremium() ? 'Premium Selected' : 'Choose Premium';
-      document.getElementById('chooseFreeBtn').textContent = isPremium() ? 'Switch to Free' : 'Continue with Free';
+    // Comprehensive packing checklist adapted to destination, trip length, season and activities.
+    function getDestinationPackingTips(country) {
+      const days = Math.max(1, Math.min(90, Number(document.getElementById('packingDays')?.value) || 7));
+      const season = document.getElementById('packingSeason')?.value || 'auto';
+      const activity = document.getElementById('packingActivity')?.value || 'all';
+      const topCount = Math.min(days, 7);
+      const groups = [
+        ['Travel documents',[
+          ['🛂','Passport','Check that it meets your destination’s validity requirements.'],
+          ['🛃','Visa and entry approval','Visa, ESTA, eTA, arrival form, or other approval if required.'],
+          ['🎫','Tickets and reservations','Flight, train, hotel, rental car, tours, and event confirmations.'],
+          ['🪪','Identification and permits','Driver’s license, international driving permit, or other required ID.'],
+          ['🧾','Document copies','Secure digital and paper copies of passport, visa, insurance, and bookings.'],
+          ['🛡️','Travel insurance information','Policy details and emergency assistance number, if insured.']
+        ]],
+        ['Clothing and shoes',[
+          ['👕','Everyday tops',`${topCount}–${Math.min(days,topCount+2)} tops; choose fabrics for the forecast.`],
+          ['👖','Pants, shorts, or skirts',`${Math.min(days,Math.max(2,Math.ceil(days/2)+1))} bottoms for your plans.`],
+          ['🩲','Underwear',`${days} pairs, plus 1–2 spare pairs.`],
+          ['🧦','Socks',`${days} pairs; add extras for hiking or cold weather.`],
+          ['🛌','Sleepwear','1–2 sets, or enough for your laundry plan.'],
+          ['👟','Comfortable walking shoes','One broken-in pair suitable for long walking days.'],
+          ['🧥','Jacket or extra layer','A layer for cool evenings, indoor air conditioning, or changing weather.'],
+          ['👗','Extra outfit / dress clothes','An outfit for nicer restaurants, events, or unexpected plans.']
+        ]],
+        ['Toiletries and personal care',[
+          ['🪥','Toothbrush and toothpaste','Pack your usual oral-care items.'],
+          ['🧴','Shampoo, conditioner, and body wash','Travel sizes or confirm your accommodation provides them.'],
+          ['🧼','Soap and deodorant','Your preferred personal-care products.'],
+          ['🪒','Razor and grooming supplies','Razor, shaving products, brush or comb, hair ties.'],
+          ['🧻','Tissues and wipes','A small pack for transit and day trips.'],
+          ['🧺','Laundry bag and detergent','Useful for longer trips or doing laundry on the go.'],
+          ['🩸','Personal hygiene supplies','Menstrual products and other personal items you use.']
+        ]],
+        ['Health and safety',[
+          ['💊','Prescription medication','Enough for the trip plus a delay buffer; keep in original labeled packaging.'],
+          ['📄','Medication documentation','Prescription copy or doctor’s letter when appropriate; check destination restrictions first.'],
+          ['🩹','Basic first-aid supplies','Bandages, blister care, antiseptic wipes, and personal first-aid items.'],
+          ['👓','Glasses or contact lenses','Spare pair, lens solution, and required accessories.'],
+          ['🦟','Insect repellent','Bring when appropriate for local conditions and health advice.'],
+          ['☀️','Sunscreen and sunglasses','Sun protection appropriate to the destination and planned activities.'],
+          ['🧴','Hand sanitizer / masks','Useful for travel days or when current health guidance recommends them.']
+        ]],
+        ['Electronics and connectivity',[
+          ['📱','Phone','Phone and a roaming, SIM, or eSIM plan if needed.'],
+          ['🔌','Plug adapter',`${country.plug} plugs; local voltage is ${country.voltage}. Check charger voltage compatibility.`],
+          ['🔋','Chargers and cables','Charging cable and wall charger for every device.'],
+          ['🔋','Power bank','Portable battery; check airline rules and pack it in cabin baggage.'],
+          ['🎧','Headphones or earbuds','For flights, transit, and calls.'],
+          ['📷','Camera and accessories','Optional camera, memory cards, batteries, and charger.'],
+          ['🗺️','Offline maps and travel details','Download maps, translation tools, tickets, and hotel information.']
+        ]],
+        ['Money and everyday essentials',[
+          ['💳','Bank cards','Primary card and a separate backup stored securely.'],
+          ['💵','Local currency','A small amount for arrival and cash-only places.'],
+          ['👛','Wallet','Keep essential cards and identification secure.'],
+          ['🎒','Day bag','Small backpack or crossbody bag for daily outings.'],
+          ['🔒','Luggage lock','Optional; check accepted lock requirements.'],
+          ['🏷️','Luggage tags','Add contact details without exposing unnecessary personal information.'],
+          ['🛍️','Reusable bag','For shopping, laundry, or carrying extra items.'],
+          ['💧','Reusable water bottle','Follow local drinking-water guidance; use safe bottled or treated water where advised.']
+        ]]
+      ];
+      if (country.tapWaterSafe === false) groups[5][1].push(['💧','Safe drinking-water plan','Use sealed bottled water or a reliable treatment method where local health guidance advises against tap water.']);
+      if (country.vibe.includes('beach') || activity === 'beach') groups.push(['Beach and swimming',[
+        ['🩱','Swimwear','1–2 swimsuits depending on trip length and laundry access.'],
+        ['🩴','Sandals or water shoes','For beach, pool, or shared shower areas.'],
+        ['🏖️','Quick-dry towel','Useful if your accommodation or activity provider does not supply one.'],
+        ['🧢','Sun hat','Extra shade for outdoor activities.'],
+        ['📱','Waterproof phone pouch','Optional protection for water activities.']
+      ]]);
+      if (country.vibe.includes('nature') || activity === 'outdoors') groups.push(['Hiking and outdoor gear',[
+        ['🥾','Hiking shoes or boots','Grip and support suited to planned trails.'],
+        ['🧦','Extra hiking socks','Spare pairs for wet or long hiking days.'],
+        ['🎒','Small daypack','For water, snacks, layers, and essentials.'],
+        ['🌧️','Rain shell','Waterproof outer layer if rain or exposed conditions are possible.'],
+        ['🧭','Navigation and safety essentials','Offline route, charged phone, and activity-specific safety gear.']
+      ]]);
+      if (country.vibe.includes('culture')) groups.push(['Cultural and religious-site visits',[
+        ['🧣','Modest clothing option','Clothing that covers shoulders or knees where site rules or customs require it.'],
+        ['🧦','Easy-off footwear','Convenient at places where visitors are asked to remove shoes.'],
+        ['🧕','Head covering if required','Check dress rules for each religious or cultural site.']
+      ]]);
+      if (activity === 'business') groups.push(['Business and formal events',[
+        ['👔','Business outfits','Professional clothing for scheduled meetings and events.'],
+        ['👞','Dress shoes','Comfortable footwear appropriate for formal settings.'],
+        ['💼','Work bag','For laptop, documents, and meeting essentials.'],
+        ['💻','Laptop and accessories','Laptop, charger, adapters, and presentation accessories.']
+      ]]);
+      if (activity === 'winter' || season === 'cold') groups.push(['Cold-weather gear',[
+        ['🧥','Insulated coat','Warm outerwear suited to expected temperatures.'],
+        ['🧤','Gloves, hat, and scarf','For cold outdoor conditions.'],
+        ['🧦','Thermal base layers','For cold days and winter activities.'],
+        ['🥾','Weatherproof boots','Waterproof footwear with suitable traction.'],
+        ['🧴','Moisturizer and lip balm','Useful in cold or dry conditions.']
+      ]]);
+      if (season === 'hot' || (season === 'auto' && country.code === 'AE')) groups.push(['Hot-weather extras',[
+        ['👒','Sun hat','Hat that provides shade outdoors.'],
+        ['🧴','Extra sunscreen','Reapply according to product directions.'],
+        ['👕','Breathable clothing','Lightweight outfits suited to heat and local dress expectations.']
+      ]]);
+      if (season === 'rainy' || country.code === 'TH' || country.code === 'IS') groups.push(['Rain and changing-weather gear',[
+        ['🌂','Compact umbrella','Use when suitable for local wind conditions.'],
+        ['🧥','Waterproof jacket','Packable rain layer for wet or changing weather.'],
+        ['🧦','Spare socks','Keep a dry pair available.'],
+        ['🛍️','Water-resistant bag cover','Protect electronics and documents from rain.']
+      ]]);
+      groups.push(['Before leaving home',[
+        ['🔑','House and car keys','Bring the keys you need for your return.'],
+        ['🏠','Prepare your home','Arrange pets, plants, mail, lights, and appliances as needed.'],
+        ['📲','Share your itinerary','Leave travel details and an emergency contact with someone you trust.'],
+        ['⚖️','Check airline baggage rules','Confirm size, weight, liquids, battery, and restricted-item rules.'],
+        ['📋','Check destination restrictions','Verify current rules for medicines, food, drones, batteries, and other restricted items.']
+      ]]);
+      return groups.map(([category, entries]) => [category, entries.map(([icon,title,detail],i) => ({
+        id: `${country.code}-${category.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${i}`, icon,title,detail
+      }))]);
     }
 
-    function closePlans() {
-      const modal = document.getElementById('plansModal');
-      modal.classList.add('hidden'); modal.classList.remove('flex');
+    function renderDestinationPackingGuide(country, city) {
+      const groups = getDestinationPackingTips(country);
+      const days = document.getElementById('packingDays')?.value || 7;
+      const season = document.getElementById('packingSeason')?.value || 'auto';
+      const activity = document.getElementById('packingActivity')?.value || 'all';
+      const key = `packright-packing-${country.code}-${city}-${days}-${season}-${activity}`;
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
+      document.getElementById('packingGuideTitle').textContent = `Everything to Pack for ${city}, ${country.name}`;
+      document.getElementById('packingGuideIntro').textContent = `Detailed suggested checklist for your ${days}-day trip. Change the trip length, season, and activities to tailor it.`;
+      document.getElementById('packingWeatherLink').href = `https://www.google.com/search?q=${encodeURIComponent(`${city} ${country.name} weather forecast`)}`;
+      const list = document.getElementById('destinationPackingList');
+      list.innerHTML = groups.map(([category,entries]) => `
+        <section class="space-y-2"><h5 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2">${category}</h5>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${entries.map(item => `
+            <label class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 cursor-pointer hover:border-emerald-300 transition-smooth">
+              <input type="checkbox" class="packing-check mt-1 rounded text-emerald-600" data-packing-id="${item.id}" ${saved[item.id] ? 'checked' : ''}/>
+              <span class="text-lg">${item.icon}</span><span><strong class="block text-xs font-bold text-slate-900">${item.title}</strong><span class="block text-xs text-slate-600 leading-relaxed mt-1">${item.detail}</span></span>
+            </label>`).join('')}</div>
+        </section>`).join('');
+      const update = () => {
+        const checks = [...list.querySelectorAll('.packing-check')];
+        document.getElementById('packingProgress').textContent = `${checks.filter(c=>c.checked).length} of ${checks.length} items packed`;
+      };
+      list.querySelectorAll('.packing-check').forEach(cb => cb.addEventListener('change', () => {
+        const current = {};
+        list.querySelectorAll('.packing-check:checked').forEach(c => current[c.dataset.packingId] = true);
+        try { localStorage.setItem(key, JSON.stringify(current)); } catch (e) { console.warn('Could not save packing progress:', e); } update();
+      }));
+      update();
     }
 
     function escapeAttr(str) {
@@ -1034,35 +1557,13 @@
       const city = activeCity();
       const fullLabel = activeLocationLabel();
       const packingList = currentPackingList(c.code);
+      renderDestinationPackingGuide(c, city);
 
       document.getElementById('destFlag').textContent = c.flag;
       document.getElementById('destHeadline').textContent = fullLabel;
       document.getElementById('destSub').textContent = `${c.region}${sub ? ` · ${sub.name}` : ''} · Plug: ${c.plug} (${c.voltage}) · Tap Water: ${c.tapWaterSafe ? 'Safe' : 'Filter / Bottled'}`;
 
-      const badge = document.getElementById('dangerBadge');
-      const cityRisk = CITY_SAFETY[city];
-      const tierStyles = {
-        1: ['Low Risk (City)', 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'],
-        2: ['Moderate Caution', 'bg-amber-500/20 text-amber-200 border-amber-400/40'],
-        3: ['High Caution', 'bg-orange-500/20 text-orange-200 border-orange-400/40'],
-        4: ['Severe Caution', 'bg-rose-500/25 text-rose-200 border-rose-400/40']
-      };
-      if (cityRisk) {
-        badge.textContent = `${tierStyles[cityRisk.tier][0]} · ${cityRisk.score}/100`;
-        badge.title = cityRisk.note;
-        badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help ${tierStyles[cityRisk.tier][1]}`;
-      } else {
-        const levels = {
-          0: ['Domestic (Not Rated)', 'bg-white/10 text-slate-200 border-white/20'],
-          1: ['Level 1 — Normal', 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'],
-          2: ['Level 2 — Caution', 'bg-amber-500/20 text-amber-200 border-amber-400/40'],
-          3: ['Level 3 — Reconsider', 'bg-orange-500/20 text-orange-200 border-orange-400/40'],
-          4: ['Level 4 — Do Not Travel', 'bg-rose-500/25 text-rose-200 border-rose-400/40']
-        };
-        badge.textContent = levels[c.dangerLevel][0];
-        badge.title = `${c.dangerReason} (Source: U.S. State Dept., ${c.dangerUpdated})`;
-        badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help ${levels[c.dangerLevel][1]}`;
-      }
+      renderAdvisoryBadge();
 
       document.getElementById('exploreTitle').textContent = `Things to Do in ${city}`;
       document.getElementById('exploreCulture').textContent = c.culture;
@@ -1177,8 +1678,8 @@
           <div class="flex items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-xl px-4 py-3 text-sm shadow-sm">
             <span class="flex items-center gap-2.5 flex-wrap">
               <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold">Day ${item.day}</span>
-              <span class="text-xs font-semibold text-slate-400">${item.city}</span>
-              <span class="text-slate-800 font-medium">${item.text}</span>
+              <span class="text-xs font-semibold text-slate-400">${escapeHTML(item.city)}</span>
+              <span class="text-slate-800 font-medium">${escapeHTML(item.text)}</span>
             </span>
             <button onclick="removeItin(${idx})" class="w-7 h-7 rounded-full hover:bg-rose-50 text-sm font-bold text-rose-500 hover:text-rose-700 flex items-center justify-center transition-smooth">&times;</button>
           </div>
@@ -1186,26 +1687,154 @@
         : '<p class="text-xs text-slate-400 py-2">No itinerary items yet. Add one above!</p>';
 
       document.getElementById('savedTripsList').innerHTML = state.savedTrips.length
-        ? state.savedTrips.map(t => `<span class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold shadow-sm">📍 ${t}</span>`).join('')
-        : '<p class="text-xs text-slate-400">No saved destinations yet.</p>';
+        ? state.savedTrips.map((trip, index) => {
+            const item = typeof trip === 'string' ? { name: trip, destination: trip, notes: '', startDate: '', endDate: '', itinerary: [] } : trip;
+            return `<article class="w-full sm:w-auto sm:min-w-[230px] rounded-xl border border-indigo-100 bg-indigo-50/60 p-3 text-xs"><strong class="block text-slate-900">${escapeHTML(item.name || item.destination || 'Saved trip')}</strong><span class="block text-slate-600 mt-1">${escapeHTML(item.destination || '')}</span><span class="block text-slate-500 mt-1">${escapeHTML(item.startDate || 'Dates not set')} ${item.endDate ? '– ' + escapeHTML(item.endDate) : ''}</span><div class="flex gap-3 mt-2"><button type="button" onclick="loadSavedTrip(${index})" class="font-bold text-indigo-700 underline">Open trip</button><button type="button" onclick="deleteSavedTrip(${index})" class="font-bold text-rose-700 underline">Delete</button></div></article>`;
+          }).join('')
+        : '<p class="text-xs text-slate-400">No saved trips yet. Add dates and notes, then save your trip here.</p>';
 
       document.getElementById('communityFeed').innerHTML = state.community.map(p => `
         <div class="glass-card card-hover rounded-2xl p-5 space-y-2.5">
           <div class="flex justify-between items-center text-xs">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-emerald-400 text-white font-bold flex items-center justify-center text-[11px]">${p.author.charAt(0).toUpperCase()}</span>
-              <strong class="text-slate-900 font-bold">${p.author}</strong>
+              <span class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-emerald-400 text-white font-bold flex items-center justify-center text-[11px]">${escapeHTML(p.author.charAt(0).toUpperCase())}</span>
+              <strong class="text-slate-900 font-bold">${escapeHTML(p.author)}</strong>
             </div>
-            <span class="text-amber-500 font-bold">${'★'.repeat(p.rating)} <span class="text-slate-400 font-medium">(${p.city})</span></span>
+            <span class="text-amber-500 font-bold">${'★'.repeat(p.rating)} <span class="text-slate-400 font-medium">(${escapeHTML(p.city)})</span></span>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed">${p.text}</p>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(p.text)}</p>
         </div>
       `).join('');
     }
 
+
+    function activateTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.className = b.dataset.tab === tabName
+          ? 'nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth bg-indigo-600 text-white shadow-sm'
+          : 'nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10';
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+      document.getElementById(`tab-${tabName}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('[data-quick-tab]').forEach(button => button.addEventListener('click', () => activateTab(button.dataset.quickTab)));
+    document.getElementById('quickSafetyBtn')?.addEventListener('click', () => {
+      document.getElementById('dangerBadge')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('advisoryRefreshBtn')?.focus();
+    });
+
+    function loadSavedTrip(index) {
+      const trip = state.savedTrips[index];
+      if (!trip) return;
+      if (typeof trip === 'string') { alert(`Saved destination: ${trip}. This older save does not contain trip dates or notes.`); return; }
+      document.getElementById('tripName').value = trip.name || '';
+      document.getElementById('tripStartDate').value = trip.startDate || '';
+      document.getElementById('tripEndDate').value = trip.endDate || '';
+      document.getElementById('tripNotes').value = trip.notes || '';
+      if (Array.isArray(trip.itinerary)) state.itinerary = [...trip.itinerary];
+      saveState(); renderAll(); activateTab('builder');
+    }
+    function deleteSavedTrip(index) {
+      if (!confirm('Delete this saved trip?')) return;
+      state.savedTrips.splice(index, 1); saveState(); renderAll();
+    }
+    window.loadSavedTrip = loadSavedTrip;
+    window.deleteSavedTrip = deleteSavedTrip;
+
+    async function billingRequest(functionName, body = {}) {
+      const { data: { session } } = await billingState.client.auth.getSession();
+      if (!session?.access_token) throw new Error('Please sign in with your email first.');
+      const response = await fetch(`/.netlify/functions/${functionName}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.access_token}` },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Billing request could not be completed.');
+      return result;
+    }
+    function showBillingMessage(message, isError = false) {
+      const box = document.getElementById('planMessage');
+      if (!box) return;
+      box.textContent = message;
+      box.classList.remove('hidden', 'text-emerald-700', 'text-rose-700', 'text-slate-700');
+      box.classList.add(isError ? 'text-rose-700' : 'text-slate-700');
+    }
+    async function sendBillingSignInLink() {
+      const email = document.getElementById('billingEmail').value.trim();
+      if (!email) return showBillingMessage('Enter your email address first.', true);
+      if (!billingState.client) return showBillingMessage('Membership checkout is not configured yet. The site owner must finish the secure billing setup.', true);
+      const button = document.getElementById('billingSignInBtn');
+      button.disabled = true; button.textContent = 'Sending…';
+      try {
+        const { error } = await billingState.client.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+        if (error) throw error;
+        showBillingMessage('Check your email for a secure sign-in link. Open it in this browser, then return to Plans to subscribe.');
+      } catch (error) { showBillingMessage(error.message || 'Could not send sign-in link.', true); }
+      finally { button.disabled = false; button.textContent = 'Email me a sign-in link'; }
+    }
+    async function startPremiumCheckout() {
+      if (!billingState.configured || !billingState.client) return showBillingMessage('Subscriptions are not active yet. The site owner must add the Stripe and Supabase settings in Netlify before customers can pay.', true);
+      try {
+        const { data: { session } } = await billingState.client.auth.getSession();
+        if (!session?.access_token) return showBillingMessage('Sign in with the email link first, then choose Premium.', true);
+        if (isPremium()) return showBillingMessage('Your Premium subscription is already active. Use Manage / cancel subscription to change it.');
+        const cycle = document.getElementById('billingCycle').value;
+        const result = await billingRequest('billing-checkout', { cycle });
+        if (!result.url) throw new Error('Stripe did not return a checkout link.');
+        location.assign(result.url);
+      } catch (error) { showBillingMessage(error.message || 'Could not start secure checkout.', true); }
+    }
+    async function openBillingPortal() {
+      try {
+        const result = await billingRequest('billing-portal');
+        if (!result.url) throw new Error('Billing portal link was not returned.');
+        location.assign(result.url);
+      } catch (error) { showBillingMessage(error.message || 'Could not open billing portal.', true); }
+    }
+    async function refreshBillingStatus() {
+      if (!billingState.client) return;
+      const { data: { session } } = await billingState.client.auth.getSession();
+      billingState.user = session?.user || null;
+      billingState.status = 'free';
+      billingState.customerId = null;
+      if (session?.access_token) {
+        try {
+          const response = await fetch('/.netlify/functions/billing-status', { headers: { 'Authorization': `Bearer ${session.access_token}` } });
+          const result = await response.json();
+          if (response.ok) {
+            billingState.status = result.status || 'free';
+            billingState.customerId = result.customerId || null;
+          }
+        } catch (error) { console.warn('Could not refresh membership status.', error); }
+      }
+      updatePlanStatus();
+      renderAll();
+    }
+    async function initBilling() {
+      try {
+        const configResponse = await fetch('/.netlify/functions/billing-config');
+        const config = await configResponse.json();
+        if (!configResponse.ok || !config.supabaseUrl || !config.supabaseAnonKey || !window.supabase?.createClient) return;
+        billingState.configured = Boolean(config.configured);
+        billingState.client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+        billingState.client.auth.onAuthStateChange(() => { setTimeout(refreshBillingStatus, 0); });
+        await refreshBillingStatus();
+        const params = new URLSearchParams(location.search);
+        if (params.get('billing') === 'success') {
+          showBillingMessage('Payment submitted. Your Premium access will turn on after Stripe confirms the subscription. This can take a short moment.');
+          history.replaceState({}, '', location.pathname);
+          setTimeout(refreshBillingStatus, 2500);
+        } else if (params.get('billing') === 'cancelled') {
+          showBillingMessage('Checkout was canceled. You have not been charged.');
+          history.replaceState({}, '', location.pathname);
+        }
+      } catch (error) { console.warn('PackRight billing setup is not available yet.', error); }
+    }
     function quickAddItin(title) {
       if (!isPremium() && state.itinerary.length >= 5) {
-        alert('The Free plan includes up to 5 itinerary items. Upgrade to Premium for unlimited itinerary items.');
+        alert('The Free plan includes up to 5 itinerary items. Subscribe to Premium for unlimited itinerary items.');
         openPlans();
         return;
       }
@@ -1227,10 +1856,11 @@
       });
     });
 
-    document.getElementById('regionFilter').addEventListener('change', e => { state.region = e.target.value; populateCountries(); renderAll(); });
-    document.getElementById('countrySelect').addEventListener('change', e => { state.countryCode = e.target.value; state.subdivisionCode = ''; populateSubdivisionsAndCities(); renderAll(); });
-    document.getElementById('subdivisionSelect').addEventListener('change', e => { state.subdivisionCode = e.target.value; populateSubdivisionsAndCities(); renderAll(); });
-    document.getElementById('citySelect').addEventListener('change', e => { state.city = e.target.value; renderAll(); });
+    document.getElementById('advisoryRefreshBtn').addEventListener('click', refreshOfficialAdvisories);
+    document.getElementById('regionFilter').addEventListener('change', e => { state.region = e.target.value; populateCountries(); saveState(); renderAll(); });
+    document.getElementById('countrySelect').addEventListener('change', e => { state.countryCode = e.target.value; state.subdivisionCode = ''; populateSubdivisionsAndCities(); saveState(); renderAll(); const search=document.getElementById('globalDestinationSearch'); if(search) search.value=activeLocationLabel(); });
+    document.getElementById('subdivisionSelect').addEventListener('change', e => { state.subdivisionCode = e.target.value; populateSubdivisionsAndCities(); saveState(); renderAll(); const search=document.getElementById('globalDestinationSearch'); if(search) search.value=activeLocationLabel(); });
+    document.getElementById('citySelect').addEventListener('change', e => { state.city = e.target.value; saveState(); renderAll(); const search=document.getElementById('globalDestinationSearch'); if(search) search.value=activeLocationLabel(); });
 
     document.querySelectorAll('.act-chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -1247,6 +1877,7 @@
     document.querySelectorAll('.tier-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.tier = btn.dataset.tier;
+        saveState();
         document.querySelectorAll('.tier-btn').forEach(b => {
           b.className = b.dataset.tier === state.tier
             ? 'tier-btn py-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition-smooth'
@@ -1255,25 +1886,25 @@
         renderAll();
       });
     });
-    document.getElementById('toggleDrone').addEventListener('change', e => { state.drone = e.target.checked; renderAll(); });
-    document.getElementById('toggleMeds').addEventListener('change', e => { state.meds = e.target.checked; renderAll(); });
-    document.getElementById('toggleCar').addEventListener('change', e => { state.car = e.target.checked; renderAll(); });
+    document.getElementById('toggleDrone').addEventListener('change', e => { state.drone = e.target.checked; saveState(); renderAll(); });
+    document.getElementById('toggleMeds').addEventListener('change', e => { state.meds = e.target.checked; saveState(); renderAll(); });
+    document.getElementById('toggleCar').addEventListener('change', e => { state.car = e.target.checked; saveState(); renderAll(); });
 
     document.getElementById('saveTripQuickBtn').addEventListener('click', () => {
       const label = activeLocationLabel();
-      if (state.savedTrips.includes(label)) return;
+      if (state.savedTrips.some(t => (typeof t === 'string' ? t : t.destination) === label)) return;
       if (!isPremium() && state.savedTrips.length >= 2) {
-        alert('The Free plan includes up to 2 saved destinations. Upgrade to Premium for unlimited saved destinations.');
+        alert('The Free plan includes up to 2 saved trips. Subscribe to Premium for unlimited saved trips.');
         openPlans(); return;
       }
-      state.savedTrips.push(label); saveState(); renderAll();
+      state.savedTrips.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name: document.getElementById('tripName')?.value.trim() || `${currentCountry().name} trip`, destination: label, startDate: document.getElementById('tripStartDate')?.value || '', endDate: document.getElementById('tripEndDate')?.value || '', notes: document.getElementById('tripNotes')?.value.trim() || '', itinerary: [...state.itinerary], packingDays: document.getElementById('packingDays')?.value || '7' }); saveState(); renderAll();
     });
     document.getElementById('addItinBtn').addEventListener('click', () => {
       const text = document.getElementById('itinTitle').value.trim();
       const day = parseInt(document.getElementById('itinDay').value, 10) || 1;
       if (!text) return;
       if (!isPremium() && state.itinerary.length >= 5) {
-        alert('The Free plan includes up to 5 itinerary items. Upgrade to Premium for unlimited itinerary items.');
+        alert('The Free plan includes up to 5 itinerary items. Subscribe to Premium for unlimited itinerary items.');
         openPlans(); return;
       }
       state.itinerary.push({ day, city: activeCity(), text });
@@ -1296,7 +1927,7 @@
       const budget = document.getElementById('aiBudget').value;
       let days = parseInt(document.getElementById('aiDays').value, 10) || 4;
       if (!isPremium() && days > 3) {
-        alert('The Free plan supports trip suggestions up to 3 days. Upgrade to Premium for suggestions up to 14 days.');
+        alert('The Free plan supports trip suggestions up to 3 days. Subscribe to Premium for suggestions up to 14 days.');
         openPlans(); days = 3; document.getElementById('aiDays').value = '3';
       }
       days = Math.min(Math.max(days, 1), 14);
@@ -1341,28 +1972,37 @@
     document.getElementById('closePlansBtn').addEventListener('click', closePlans);
     document.getElementById('chooseFreeBtn').addEventListener('click', () => {
       state.plan = 'free'; saveState(); renderAll();
-      document.getElementById('planMessage').textContent = 'Free plan selected. You can keep using PackRight Global at no cost.';
+      document.getElementById('planMessage').textContent = 'You are using the Free plan. Premium access requires an active paid subscription.';
       document.getElementById('planMessage').classList.remove('hidden');
       document.getElementById('chooseFreeBtn').textContent = 'Free Plan Selected';
-      document.getElementById('choosePremiumBtn').textContent = 'Choose Premium';
+      document.getElementById('choosePremiumBtn').textContent = 'Subscribe to Premium';
     });
-    document.getElementById('choosePremiumBtn').addEventListener('click', () => {
-      state.plan = 'premium'; saveState(); renderAll();
-      document.getElementById('planMessage').textContent = 'Premium preview enabled. No payment was collected.';
+    document.getElementById('choosePremiumBtn').addEventListener('click', startPremiumCheckout);
+    document.getElementById('billingSignInBtn').addEventListener('click', sendBillingSignInLink);
+    document.getElementById('manageSubscriptionBtn').addEventListener('click', openBillingPortal);
+    document.getElementById('saveFullTripBtn')?.addEventListener('click', () => {
+      const label = activeLocationLabel();
+      if (!isPremium() && state.savedTrips.length >= 2) { alert('The Free plan includes up to 2 saved trips. Subscribe to Premium for unlimited saved trips.'); openPlans(); return; }
+      state.savedTrips.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), name: document.getElementById('tripName').value.trim() || `${currentCountry().name} trip`, destination: label, startDate: document.getElementById('tripStartDate').value, endDate: document.getElementById('tripEndDate').value, notes: document.getElementById('tripNotes').value.trim(), itinerary: [...state.itinerary], packingDays: document.getElementById('packingDays')?.value || '7' });
+      saveState(); renderAll();
+      document.getElementById('planMessage').textContent = 'Your trip, dates, notes, and itinerary have been saved in this browser.';
       document.getElementById('planMessage').classList.remove('hidden');
-      document.getElementById('choosePremiumBtn').textContent = 'Premium Selected';
-      document.getElementById('chooseFreeBtn').textContent = 'Switch to Free';
     });
 
     const modal = document.getElementById('exportModal');
     document.getElementById('openExportBtn').addEventListener('click', () => {
       const c = currentCountry();
-      const cityRisk = CITY_SAFETY[activeCity()];
+      const advisory = advisoryForCountry(c);
       const packingList = currentPackingList(c.code);
+      const advisoryLine = c.code === 'US'
+        ? 'Travel Advisory: Domestic U.S. destination — State Department country advisory does not apply.'
+        : advisory
+          ? `U.S. State Department Advisory: Level ${advisory.level} — ${advisory.title} (Updated: ${advisory.updated || 'date not supplied'})\nOfficial source: ${advisory.url}`
+          : 'U.S. State Department Advisory: Not available in this packet. Verify the current official advisory before travel.';
       const lines = [
         `PACKRIGHT GLOBAL — TRIP PACKET`,
         `Destination: ${activeLocationLabel()}`,
-        `City Safety: ${cityRisk ? `${cityRisk.score}/100 — ${cityRisk.note}` : `${c.dangerLevel === 0 ? 'Domestic (Not Rated)' : `Country Level ${c.dangerLevel}`} — ${c.dangerReason}`}`,
+        advisoryLine,
         `Power / Water: ${c.plug} (${c.voltage}) | Tap Water: ${c.tapWaterSafe ? 'Safe' : 'Filter/Bottled'}`,
         ``,
         `ITINERARY`,
@@ -1395,9 +2035,42 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
+      document.getElementById('regionFilter').value = state.region;
+      document.getElementById('toggleDrone').checked = state.drone;
+      document.getElementById('toggleMeds').checked = state.meds;
+      document.getElementById('toggleCar').checked = state.car;
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.className = btn.dataset.tier === state.tier
+          ? 'tier-btn py-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition-smooth'
+          : 'tier-btn py-2.5 rounded-xl text-xs font-semibold text-slate-600 transition-smooth';
+      });
       populateCountries();
-      renderAll();
+      refreshDestinationSuggestions();
+      attachInputSuggestions();
+      const destinationSearch = document.getElementById('globalDestinationSearch');
+      if (destinationSearch) {
+        destinationSearch.value = activeLocationLabel();
+        destinationSearch.addEventListener('change', () => {
+          if (!applyDestinationSearch(destinationSearch.value)) {
+            destinationSearch.setCustomValidity('Choose a destination from the suggestions.');
+            destinationSearch.reportValidity();
+          } else destinationSearch.setCustomValidity('');
+        });
+        destinationSearch.addEventListener('input', () => destinationSearch.setCustomValidity(''));
+      }
+      ['packingDays','packingSeason','packingActivity'].forEach(id => document.getElementById(id)?.addEventListener('change', () => renderDestinationPackingGuide(currentCountry(), activeCity())));
+    document.getElementById('packingResetBtn')?.addEventListener('click', () => {
+      const c=currentCountry(), city=activeCity();
+      const key=`packright-packing-${c.code}-${city}-${document.getElementById('packingDays')?.value || 7}-${document.getElementById('packingSeason')?.value || 'auto'}-${document.getElementById('packingActivity')?.value || 'all'}`;
+      localStorage.removeItem(key); renderDestinationPackingGuide(c,city);
+    });
+    document.getElementById('packingPrintBtn')?.addEventListener('click', () => window.print());
+
+    renderAll();
+      refreshOfficialAdvisories();
+      initBilling();
     });
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
