@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackRight Global — All-in-One Travel Planner, Gear & Compliance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mesh: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                 radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+                 radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .glass-header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #064e3b 100%);
+    }
+    .transition-smooth { transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease; }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.1), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.28s ease-out forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Sticky Header -->
+  <header class="glass-header text-white border-b border-white/10 sticky top-0 z-40 no-print shadow-lg shadow-slate-950/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0 ring-1 ring-white/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PackRight <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300">Global</span></h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block font-medium">World Explorer · Smart Itinerary · Gear &amp; Compliance</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="planStatus" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 border border-white/10 text-[11px] font-bold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>FREE PLAN
+        </span>
+        <button id="openPlansBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/15 text-xs sm:text-sm font-semibold text-white transition-smooth">
+          Plans
+        </button>
+        <button id="openExportBtn" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:scale-95 text-xs sm:text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition-smooth">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Trip Packet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="bg-slate-950/70 border-t border-white/5 overflow-x-auto no-scrollbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 py-2 min-w-max">
+        <button data-tab="explore" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth bg-indigo-600 text-white shadow-sm">🧭 Explore &amp; Things to Do</button>
+        <button data-tab="gear" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10">🎒 Gear &amp; Local Laws</button>
+        <button data-tab="stays" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10">🏨 Hotels &amp; Stays</button>
+        <button data-tab="transit" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10">✈️ Flights &amp; Transport</button>
+        <button data-tab="builder" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10">🗓️ Build Your Trip</button>
+        <button data-tab="community" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10">💬 Community</button>
+        <button data-tab="assistant" class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-emerald-300 hover:text-white hover:bg-white/10">✨ AI Trip Assistant</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subtle Advisory Bar -->
+  <div class="bg-amber-50/90 border-b border-amber-200/70 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 text-[11px] sm:text-xs text-amber-900">
+      <span class="shrink-0">⚠️</span>
+      <span><strong>Travel Notice:</strong> Guidance is informational only — verify entry, customs, medication, driving, and drone laws with official government sources. All drafts stay locally in your browser (<code class="font-mono text-[10px] bg-amber-100/80 px-1 py-0.5 rounded">localStorage</code>).</span>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Hero Destination Selector Card -->
+    <section class="hero-gradient rounded-3xl p-5 sm:p-7 text-white shadow-xl shadow-slate-900/15 relative overflow-hidden no-print">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center text-4xl shadow-inner shrink-0">
+              <span id="destFlag">🇯🇵</span>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Active Destination</p>
+              <h2 id="destHeadline" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Tokyo, Tokyo, Japan</h2>
+              <p id="destSub" class="text-xs sm:text-sm text-slate-300 mt-0.5">Asia · Plug: Type A/B (100V) · Tap Water: Safe</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="dangerBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help bg-emerald-500/20 text-emerald-200 border-emerald-400/30">
+              Low Risk (City) · 74.9/100
+            </span>
+            <button id="saveTripQuickBtn" type="button" class="px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-emerald-300 text-xs font-bold shadow-md transition-smooth active:scale-95">
+              + Save to My Trips
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector Bar -->
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-slate-900 shadow-lg grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-3 space-y-1">
+            <label for="regionFilter" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">1. Region</label>
+            <select id="regionFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition-smooth">
+              <option value="All">All World Regions</option>
+              <option value="North America">North America</option>
+              <option value="Europe">Europe</option>
+              <option value="Asia">Asia</option>
+              <option value="South America">South America</option>
+              <option value="Africa">Africa</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Middle East">Middle East</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3 space-y-1">
+            <label for="countrySelect" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">2. Country</label>
+            <select id="countrySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-bold text-slate-900 outline-none transition-smooth"></select>
+          </div>
+
+          <div id="subdivisionFieldWrap" class="md:col-span-3 space-y-1">
+            <label id="subdivisionFieldLabel" for="subdivisionSelect" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">3. Prefecture</label>
+            <select id="subdivisionSelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition-smooth"></select>
+          </div>
+
+          <div id="cityFieldWrap" class="md:col-span-3 space-y-1">
+            <label for="citySelect" id="cityFieldLabel" class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">4. City</label>
+            <select id="citySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 hover:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition-smooth"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slim Upgrade Strip -->
+    <div class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm no-print">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm shrink-0">⭐</span>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900">Unlock unlimited trips &amp; 14-day AI itineraries</p>
+          <p class="text-[11px] text-slate-500">Start free forever — upgrade to Premium anytime.</p>
+        </div>
+      </div>
+      <button id="bannerPlansBtn" type="button" class="rounded-xl bg-slate-900 hover:bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-smooth">Compare Plans</button>
+    </div>
+
+    <!-- TAB 1: EXPLORE & THINGS TO DO -->
+    <section id="tab-explore" class="tab-panel animate-in space-y-5">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="max-w-2xl">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Destination Overview &amp; Culture</span>
+            <h3 id="exploreTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Things to Do in Tokyo</h3>
+            <p id="exploreCulture" class="text-sm text-slate-600 leading-relaxed mt-2"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1" id="activityFilters">
+          <button data-act="All" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-sm transition-smooth">All</button>
+          <button data-act="Attractions" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth">Attractions</button>
+          <button data-act="Dining" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth">Dining</button>
+          <button data-act="Shopping" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth">Shopping</button>
+          <button data-act="Nightlife" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth">Nightlife</button>
+          <button data-act="Beaches & Nature" class="act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth">Beaches &amp; Nature</button>
+        </div>
+      </div>
+
+      <div id="thingsToDoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: GEAR & LOCAL LAWS -->
+    <section id="tab-gear" class="tab-panel hidden animate-in space-y-6">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Smart Packing Engine</span>
+            <h3 id="gearSectionTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Personal Profile &amp; Gear Tier</h3>
+            <p id="gearSectionSub" class="text-xs text-slate-500 mt-0.5">Toggle optional gear to trigger live country-specific legal alerts.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-50 hover:bg-white border border-slate-200 px-3.5 py-2 rounded-xl cursor-pointer transition-smooth">
+              <input id="toggleDrone" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" /> 🚁 Drone
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-50 hover:bg-white border border-slate-200 px-3.5 py-2 rounded-xl cursor-pointer transition-smooth">
+              <input id="toggleMeds" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" /> 💊 Rx Meds
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold bg-slate-50 hover:bg-white border border-slate-200 px-3.5 py-2 rounded-xl cursor-pointer transition-smooth">
+              <input id="toggleCar" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" /> 🚗 Rental Car
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-100/90 p-1.5 rounded-2xl">
+          <button data-tier="necessity" class="tier-btn py-2.5 rounded-xl text-xs font-semibold text-slate-600 transition-smooth">Necessities</button>
+          <button data-tier="budget" class="tier-btn py-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition-smooth">Budget / Value</button>
+          <button data-tier="comfort" class="tier-btn py-2.5 rounded-xl text-xs font-semibold text-slate-600 transition-smooth">Comfort / Premium</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Est. Gear Cost (Needed)</p>
+            <p id="gearCostTotal" class="text-2xl font-extrabold text-slate-900 mt-1">$0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Total Pack Weight</p>
+            <p id="gearWeightTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0 oz</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-medium text-slate-500">Items Owned</p>
+            <p id="gearOwnedTotal" class="text-2xl font-extrabold text-emerald-700 mt-1">0 / 6</p>
+          </div>
+          <div class="bg-rose-50/90 rounded-2xl p-4 border border-rose-200/80 shadow-sm">
+            <p class="text-[11px] text-rose-600 font-semibold">Compliance Alerts</p>
+            <p id="gearAlertCount" class="text-2xl font-extrabold text-rose-700 mt-1">0 Active</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="complianceAlertsBox" class="space-y-3"></div>
+      <div id="gearGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: HOTELS & STAYS -->
+    <section id="tab-stays" class="tab-panel hidden animate-in space-y-5">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Curated Accommodations</span>
+        <h3 id="staysTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Hotels &amp; Stays</h3>
+        <p class="text-xs text-slate-500 mt-1">Browse tiered stay styles and jump straight to live pricing.</p>
+      </div>
+      <div id="staysGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: FLIGHTS & TRANSPORT -->
+    <section id="tab-transit" class="tab-panel hidden animate-in space-y-5">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Getting There &amp; Around</span>
+        <h3 id="transitTitle" class="text-xl font-extrabold text-slate-900">Flights &amp; Local Transportation</h3>
+        <p id="transitTipText" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="transitCards"></div>
+    </section>
+
+    <!-- TAB 5: BUILD YOUR OWN TRIP -->
+    <section id="tab-builder" class="tab-panel hidden animate-in space-y-5">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Day-by-Day Planner</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Build Your Own Trip &amp; Itinerary</h3>
+            <p class="text-xs text-slate-500">Add activities, hotels, or flights by day. Saved automatically in your browser.</p>
+          </div>
+          <button id="clearItineraryBtn" type="button" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition-smooth">Clear Itinerary</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="itinDay" type="number" min="1" value="1" class="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm font-semibold outline-none" placeholder="Day #" />
+          <input id="itinTitle" type="text" class="sm:col-span-7 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none" placeholder="e.g., Visit Senso-ji Temple, lunch at Ramen Street" />
+          <button id="addItinBtn" type="button" class="sm:col-span-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-bold py-2.5 shadow-sm transition-smooth active:scale-95">+ Add to Itinerary</button>
+        </div>
+
+        <div id="itineraryList" class="space-y-2.5 pt-2"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-3">
+        <h4 class="text-base font-extrabold text-slate-900">Saved Destinations</h4>
+        <div id="savedTripsList" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TRAVEL COMMUNITY -->
+    <section id="tab-community" class="tab-panel hidden animate-in space-y-5">
+      <div class="glass-card rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Traveler Notes</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Travel Community (Local Prototype)</h3>
+          <p class="text-xs text-slate-500">Post your own trip reviews, tips, and recommendations. Stored locally in your browser.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="commAuthor" type="text" placeholder="Your name or handle" class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none" />
+          <input id="commRating" type="number" min="1" max="5" value="5" placeholder="Rating (1-5)" class="rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none" />
+          <textarea id="commText" rows="2" placeholder="Share a review, hidden gem, or safety tip for this city..." class="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none"></textarea>
+          <button id="postCommBtn" type="button" class="sm:col-span-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold py-2.5 transition-smooth">Post Recommendation</button>
+        </div>
+      </div>
+
+      <div id="communityFeed" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 7: AI TRAVEL ASSISTANT -->
+    <section id="tab-assistant" class="tab-panel hidden animate-in space-y-5">
+      <div class="hero-gradient text-white rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-400/10 border border-emerald-300/20 px-3 py-1 rounded-full">✨ Smart Matchmaker</span>
+          <h3 class="text-2xl font-extrabold mt-2.5">AI Travel Assistant</h3>
+          <p class="text-sm text-slate-300 mt-1 max-w-xl">Tell us your vibe, budget, and trip length—we'll match a destination, tune your gear tier, and auto-build a starter itinerary.</p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-slate-900">
+          <select id="aiVibe" class="rounded-xl px-4 py-3 text-sm font-semibold bg-white shadow-sm outline-none">
+            <option value="culture">Culture &amp; History</option>
+            <option value="nature">Nature &amp; Adventure</option>
+            <option value="beach">Beach &amp; Nightlife</option>
+            <option value="city">Modern City &amp; Food</option>
+          </select>
+          <select id="aiBudget" class="rounded-xl px-4 py-3 text-sm font-semibold bg-white shadow-sm outline-none">
+            <option value="budget">Budget-Friendly</option>
+            <option value="mid">Mid-Range</option>
+            <option value="luxury">Luxury / Comfort</option>
+          </select>
+          <input id="aiDays" type="number" min="2" max="14" value="4" class="rounded-xl px-4 py-3 text-sm font-semibold bg-white shadow-sm outline-none" placeholder="Trip days" />
+        </div>
+
+        <button id="runAiBtn" type="button" class="relative z-10 px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-400/20 transition-smooth active:scale-95">
+          Suggest Destination &amp; Build Starter Trip
+        </button>
+      </div>
+
+      <div id="aiResultBox" class="hidden glass-card rounded-2xl border-emerald-300 shadow-md p-6 space-y-2 animate-in"></div>
+    </section>
+
+  </main>
+
+  <!-- Subscription Plans Modal -->
+  <div id="plansModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div class="p-6 sm:p-8 border-b border-slate-100 flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">PackRight Global Membership</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Travel your way</h3>
+          <p class="text-sm text-slate-500 mt-1">Use the free plan or unlock more planning power with Premium.</p>
+        </div>
+        <button id="closePlansBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xl leading-none flex items-center justify-center transition-smooth" aria-label="Close">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 p-6 sm:p-8">
+        <div class="rounded-2xl border border-slate-200 p-6 flex flex-col">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Free</span>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-4xl font-extrabold text-slate-900">$0</span><span class="text-sm text-slate-500">forever</span></div>
+            <p class="text-sm text-slate-600 mt-2">For travelers who want the essentials.</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li>✓ Explore destinations and activities</li>
+              <li>✓ Basic gear lists and local travel guidance</li>
+              <li>✓ Hotel, flight, and transportation search links</li>
+              <li>✓ Save up to 2 destinations</li>
+              <li>✓ Build an itinerary with up to 5 items</li>
+              <li>✓ Basic trip suggestions up to 3 days</li>
+            </ul>
+          </div>
+          <button id="chooseFreeBtn" type="button" class="mt-6 w-full rounded-xl border border-slate-300 hover:bg-slate-50 py-3 text-sm font-bold text-slate-700 transition-smooth">Continue with Free</button>
+        </div>
+        <div class="rounded-2xl border-2 border-indigo-500 bg-gradient-to-b from-indigo-50/80 to-white p-6 flex flex-col relative shadow-lg shadow-indigo-500/10">
+          <span class="absolute -top-3 right-5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">Most Popular</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Premium</span>
+            <div class="mt-2 flex items-baseline gap-1"><span class="text-4xl font-extrabold text-slate-900">$7.99</span><span class="text-sm text-slate-500">/ month</span></div>
+            <p class="text-xs text-slate-500 mt-1">Or $59.99 per year (save 37%).</p>
+            <p class="text-sm text-slate-600 mt-2">For travelers who want more control and flexibility.</p>
+            <ul class="mt-5 space-y-3 text-sm text-slate-700">
+              <li>✓ Everything in Free</li>
+              <li>✓ Unlimited saved destinations</li>
+              <li>✓ Unlimited itinerary items</li>
+              <li>✓ Extended trip suggestions up to 14 days</li>
+              <li>✓ More room to organize multiple trips</li>
+              <li>✓ Priority access to future planning features</li>
+            </ul>
+          </div>
+          <button id="choosePremiumBtn" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 py-3 text-sm font-bold text-white shadow-md transition-smooth">Choose Premium</button>
+        </div>
+      </div>
+      <div class="mx-6 mb-6 sm:mx-8 sm:mb-8 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+        <strong>Prototype notice:</strong> Plan selection is a preview only. No payment is collected and no subscription is activated.
+      </div>
+      <p id="planMessage" class="hidden px-6 pb-6 text-sm font-semibold text-center text-emerald-700"></p>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Trip Packet Summary</h3>
+        <button id="closeExportBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1 bg-slate-50">
+        <pre id="exportText" class="text-xs font-mono whitespace-pre-wrap bg-white border border-slate-200 rounded-2xl p-4 shadow-inner"></pre>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <span id="copyFeedback" class="text-xs font-bold text-emerald-600 opacity-0 transition-smooth">Copied to clipboard!</span>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold">Print</button>
+          <button id="copyExportBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Copy Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COUNTRIES_DB = [
+      {
+        code: 'JP', region: 'Asia', name: 'Japan', flag: '🇯🇵',
+        plug: 'Type A / B', voltage: '100V', tapWaterSafe: true,
+        dangerLevel: 1, dangerReason: 'Normal precautions — watch for earthquakes/tsunamis & nightlife scams', dangerUpdated: 'Nov 30, 2026',
+        vibe: ['culture', 'city'],
+        culture: 'Blend of ancient shrines, precision transit, world-class dining, and safe walkable neighborhoods.',
+        transportTip: 'Use a Suica/Pasmo IC card (or Apple Wallet) for subways and trains. Buy a regional pass for intercity shinkansen.',
+        idpNote: 'Japan requires a 1949 Geneva Convention International Driving Permit (IDP) with your home license.',
+        activities: [
+          { cat: 'Attractions', title: 'Senso-ji Temple & Asakusa', desc: 'Historic Buddhist temple with bustling Nakamise shopping street.' },
+          { cat: 'Dining', title: 'Tsukiji Outer Market Food Walk', desc: 'Fresh sushi, tamagoyaki, matcha, and street snacks.' },
+          { cat: 'Shopping', title: 'Shibuya & Harajuku Districts', desc: 'Flagship fashion, vintage finds, and pop-culture stores.' },
+          { cat: 'Nightlife', title: 'Omoide Yokocho & Golden Gai', desc: 'Intimate alleyways with tiny izakayas and listening bars.' },
+          { cat: 'Beaches & Nature', title: 'Arashiyama Bamboo Grove / Mt. Fuji Day Trip', desc: 'Scenic bamboo paths, river views, and mountain vistas.' }
+        ],
+        rules: [
+          { sev: 'Mandatory / Strict', cat: 'Medications', trigger: 'meds', text: 'Pseudoephedrine and certain stimulants are strictly banned or require prior Yunyu Kakunin-sho clearance.' },
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'Drones 100g+ must be registered with MLIT with Remote ID. No flying in most urban parks/temples.' },
+          { sev: 'Advisory', cat: 'Entry', trigger: 'always', text: 'Carry your passport for identity checks and tax-free shopping.' }
+        ]
+      },
+      {
+        code: 'ES', region: 'Europe', name: 'Spain', flag: '🇪🇸',
+        plug: 'Type C / F', voltage: '230V', tapWaterSafe: true,
+        dangerLevel: 2, dangerReason: 'Terrorism (T) & Unrest (U); Ceuta is Level 3', dangerUpdated: 'Aug 1, 2026',
+        vibe: ['culture', 'beach', 'city'],
+        culture: 'Vibrant plazas, late-night dining, Gaudi architecture, flamenco, and Mediterranean coastlines.',
+        transportTip: 'High-speed AVE/Iryo trains connect major cities smoothly. In cities, metro and walking cover almost everything.',
+        idpNote: 'An IDP is recommended alongside non-EU driver’s licenses when renting a car in Spain.',
+        activities: [
+          { cat: 'Attractions', title: 'La Sagrada Familia & Gothic Quarter', desc: 'Iconic architecture and medieval alleyways.' },
+          { cat: 'Dining', title: 'Tapas Crawl & La Boqueria Market', desc: 'Jamón, patatas bravas, seafood, and local wine.' },
+          { cat: 'Shopping', title: 'Passeig de Gràcia & El Born Boutiques', desc: 'Luxury brands alongside independent artisan shops.' },
+          { cat: 'Nightlife', title: 'Flamenco Show & Rooftop Bars', desc: 'Late dinners followed by live music and cocktail lounges.' },
+          { cat: 'Beaches & Nature', title: 'Barceloneta Beach & Costa Brava', desc: 'Sunny Mediterranean waterfront and coastal cliffs.' }
+        ],
+        rules: [
+          { sev: 'Advisory', cat: 'Safety', trigger: 'always', text: 'Watch for pickpockets on crowded metros and major tourist plazas.' },
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'EU EASA registration and operator ID required before flying.' }
+        ]
+      },
+      {
+        code: 'US', region: 'North America', name: 'United States', flag: '🇺🇸',
+        plug: 'Type A / B', voltage: '120V', tapWaterSafe: true,
+        dangerLevel: 0, dangerReason: 'U.S. State Dept. does not rate domestic travel', dangerUpdated: 'Domestic',
+        vibe: ['city', 'beach', 'nature'],
+        culture: 'Diverse regional cities spanning world-class museums, national parks, beaches, and food scenes.',
+        transportTip: 'Metro/subway works great in DC, NYC, and Chicago; rideshare or rental cars help in coastal and spread-out cities.',
+        idpNote: 'Visitors can usually drive with a valid foreign license; an IDP helps if your license is not in English.',
+        activities: [
+          { cat: 'Attractions', title: 'National Mall & Smithsonian Museums', desc: 'Free world-class history, art, and space museums.' },
+          { cat: 'Dining', title: 'Regional Food Halls & Neighborhood Eats', desc: 'From street tacos to seafood and BBQ.' },
+          { cat: 'Shopping', title: 'Downtown Flagships & Local Markets', desc: 'Outlets, vintage shops, and artisanal goods.' },
+          { cat: 'Nightlife', title: 'Live Music Venues & Rooftops', desc: 'Jazz clubs, breweries, and skyline bars.' },
+          { cat: 'Beaches & Nature', title: 'Coastal Parks & Scenic Trails', desc: 'Pacific beaches, botanical gardens, and river walks.' }
+        ],
+        rules: [
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'Strict no-fly zones apply across Washington, DC (SFRA) and all U.S. National Parks.' },
+          { sev: 'Advisory', cat: 'Entry', trigger: 'always', text: 'International travelers from visa-waiver countries need an approved ESTA before flying.' }
+        ]
+      },
+      {
+        code: 'IS', region: 'Europe', name: 'Iceland', flag: '🇮🇸',
+        plug: 'Type C / F', voltage: '230V', tapWaterSafe: true,
+        dangerLevel: 1, dangerReason: 'Normal precautions — volcanic terrain & weather hazards', dangerUpdated: 'May 5, 2026',
+        vibe: ['nature'],
+        culture: 'Volcanic landscapes, geothermal lagoons, waterfalls, Northern Lights, and friendly Nordic design.',
+        transportTip: 'Public transit is limited outside Reykjavik; a rental car is ideal for the Ring Road. Check road.is daily.',
+        idpNote: 'Latin-alphabet licenses are accepted for short stays; AWD recommended in winter.',
+        activities: [
+          { cat: 'Attractions', title: 'Golden Circle & Hallgrímskirkja', desc: 'Geysers, tectonic rifts, and dramatic waterfalls.' },
+          { cat: 'Dining', title: 'Nordic Seafood & Geothermal Bakeries', desc: 'Fresh fish stew, rye bread, and cozy cafés.' },
+          { cat: 'Shopping', title: 'Laugavegur Street Wool & Design', desc: 'Hand-knit lopapeysa sweaters and local art.' },
+          { cat: 'Nightlife', title: 'Reykjavik Craft Bars & Live Music', desc: 'Lively weekend scene along Laugavegur.' },
+          { cat: 'Beaches & Nature', title: 'Blue Lagoon & Reynisfjara Black Sand Beach', desc: 'Geothermal soaking and dramatic coastal cliffs.' }
+        ],
+        rules: [
+          { sev: 'Mandatory / Strict', cat: 'Driving', trigger: 'always', text: 'Off-road driving is strictly illegal and carries heavy fines.' },
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'Banned in many national parks and near nesting bird cliffs without permits.' }
+        ]
+      },
+      {
+        code: 'TH', region: 'Asia', name: 'Thailand', flag: '🇹🇭',
+        plug: 'Type A / B / C / O', voltage: '220V', tapWaterSafe: false,
+        dangerLevel: 2, dangerReason: 'Verify latest regional advisories on travel.state.gov', dangerUpdated: 'Check Official Feed',
+        vibe: ['beach', 'culture'],
+        culture: 'Ornate temples, bustling night markets, world-famous street food, and tropical island escapes.',
+        transportTip: 'Use Grab or Bolt for transparent rideshare prices. BTS Skytrain and MRT beat Bangkok traffic.',
+        idpNote: 'IDP with matching car/motorcycle endorsement is strictly checked at police checkpoints.',
+        activities: [
+          { cat: 'Attractions', title: 'Grand Palace & Wat Pho', desc: 'Iconic gilded temples and the Reclining Buddha.' },
+          { cat: 'Dining', title: 'Night Markets & Street Food', desc: 'Pad Thai, mango sticky rice, and boat noodles.' },
+          { cat: 'Shopping', title: 'Chatuchak Weekend Market', desc: 'Massive market for crafts, clothing, and souvenirs.' },
+          { cat: 'Nightlife', title: 'Rooftop Skybars & Beach Clubs', desc: 'Sweeping city views and lively island evenings.' },
+          { cat: 'Beaches & Nature', title: 'Railay Beach & Island Hopping', desc: 'Limestone cliffs, turquoise water, and snorkeling.' }
+        ],
+        rules: [
+          { sev: 'Mandatory / Strict', cat: 'Customs', trigger: 'always', text: 'E-cigarettes and vaping devices are strictly illegal in Thailand.' },
+          { sev: 'Mandatory / Strict', cat: 'Drones', trigger: 'drone', text: 'All camera drones must be registered with both CAAT and NBTC before flying.' },
+          { sev: 'Restricted', cat: 'Medications', trigger: 'meds', text: 'Controlled prescriptions may require a prior FDA Thailand permit.' }
+        ]
+      },
+      {
+        code: 'BR', region: 'South America', name: 'Brazil', flag: '🇧🇷',
+        plug: 'Type C / N', voltage: '127V / 220V', tapWaterSafe: false,
+        dangerLevel: 2, dangerReason: 'Crime & occasional unrest', dangerUpdated: '2026',
+        vibe: ['beach', 'city', 'nature'],
+        culture: 'Vibrant music, samba, dramatic coastal peaks, football culture, and warm hospitality.',
+        transportTip: 'Use Uber or licensed taxis—especially at night. Metro is reliable in central zones during the day.',
+        idpNote: 'Foreign licenses are valid up to 180 days; carrying an IDP with Portuguese translation is helpful.',
+        activities: [
+          { cat: 'Attractions', title: 'Christ the Redeemer & Sugarloaf Mountain', desc: 'Panoramic skyline and ocean views.' },
+          { cat: 'Dining', title: 'Churrascaria & Açaí Stands', desc: 'Traditional Brazilian BBQ, pão de queijo, and fresh fruit.' },
+          { cat: 'Shopping', title: 'Ipanema Street Markets', desc: 'Beachwear, Havaianas, and artisan jewelry.' },
+          { cat: 'Nightlife', title: 'Lapa Samba Clubs', desc: 'Historic arches and live samba dancing.' },
+          { cat: 'Beaches & Nature', title: 'Copacabana & Ipanema Beaches', desc: 'Iconic stretches of sand surrounded by mountains.' }
+        ],
+        rules: [
+          { sev: 'Advisory', cat: 'Safety', trigger: 'always', text: 'Keep phones and flashy jewelry tucked away in crowded transit areas.' },
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'Drones over 250g require ANAC registration and DECEA flight authorization.' }
+        ]
+      },
+      {
+        code: 'AU', region: 'Oceania', name: 'Australia', flag: '🇦🇺',
+        plug: 'Type I', voltage: '230V', tapWaterSafe: true,
+        dangerLevel: 1, dangerReason: 'Normal precautions', dangerUpdated: '2026',
+        vibe: ['beach', 'nature', 'city'],
+        culture: 'Laid-back coastal living, specialty coffee culture, iconic wildlife, and the Great Barrier Reef.',
+        transportTip: 'Tap-to-pay works on Sydney ferries, trains, and buses. Renting a car is ideal for scenic coastal drives.',
+        idpNote: 'English-language licenses are accepted for short stays; remember driving is on the left.',
+        activities: [
+          { cat: 'Attractions', title: 'Sydney Opera House & Harbour Bridge', desc: 'World-famous waterfront architecture and climbs.' },
+          { cat: 'Dining', title: 'Specialty Coffee & Waterfront Seafood', desc: 'Laneway cafés and fresh oysters.' },
+          { cat: 'Shopping', title: 'Queen Victoria Building & Markets', desc: 'Historic arcades and local designers.' },
+          { cat: 'Nightlife', title: 'Hidden Laneway Cocktail Bars', desc: 'Melbourne and Sydney rooftop & speakeasy scene.' },
+          { cat: 'Beaches & Nature', title: 'Bondi to Coogee Walk & Great Barrier Reef', desc: 'Coastal hikes, surf, and coral reefs.' }
+        ],
+        rules: [
+          { sev: 'Mandatory / Strict', cat: 'Biosecurity', trigger: 'always', text: 'Strict customs rules on food, seeds, and outdoor gear—declare everything on arrival.' }
+        ]
+      },
+      {
+        code: 'AE', region: 'Middle East', name: 'United Arab Emirates', flag: '🇦🇪',
+        plug: 'Type G', voltage: '230V', tapWaterSafe: true,
+        dangerLevel: 3, dangerReason: 'Regional conflict risk — Reconsider Travel', dangerUpdated: '2026',
+        vibe: ['city', 'beach'],
+        culture: 'Futuristic skylines, luxury shopping, desert dunes, and traditional souks.',
+        transportTip: 'The Dubai Metro is fast, affordable, and air-conditioned. Careem and Uber work everywhere.',
+        idpNote: 'Many Western licenses are accepted for rentals, though an IDP avoids counter hassles.',
+        activities: [
+          { cat: 'Attractions', title: 'Burj Khalifa & Sheikh Zayed Mosque', desc: 'Record-breaking towers and marble architecture.' },
+          { cat: 'Dining', title: 'Old Dubai Creek & Fine Dining', desc: 'Authentic Middle Eastern mezze and sky-high restaurants.' },
+          { cat: 'Shopping', title: 'Dubai Mall & Gold/Spice Souks', desc: 'World-class malls alongside historic trading markets.' },
+          { cat: 'Nightlife', title: 'Marina Lounges & Beach Clubs', desc: 'Upscale sunset decks overlooking the Gulf.' },
+          { cat: 'Beaches & Nature', title: 'Desert Dune Safari & JBR Beach', desc: 'Sunset dunes, camel rides, and warm waters.' }
+        ],
+        rules: [
+          { sev: 'Mandatory / Strict', cat: 'Medications', trigger: 'meds', text: 'Many common painkillers and sedatives are strictly controlled—verify with UAE Ministry of Health.' },
+          { sev: 'Advisory', cat: 'Local Laws', trigger: 'always', text: 'Dress modestly in mosques and public spaces; photograph people only with permission.' }
+        ]
+      },
+      {
+        code: 'ZA', region: 'Africa', name: 'South Africa', flag: '🇿🇦',
+        plug: 'Type D / M / N', voltage: '230V', tapWaterSafe: true,
+        dangerLevel: 2, dangerReason: 'Verify latest advisories on travel.state.gov', dangerUpdated: 'Check Official Feed',
+        vibe: ['nature', 'beach'],
+        culture: 'Dramatic mountain coastlines, world-renowned wildlife safaris, vineyards, and diverse cuisine.',
+        transportTip: 'Use Uber in cities and avoid walking alone after dark in unfamiliar districts. Rentals are great for the Garden Route.',
+        idpNote: 'An English-language license plus an IDP is strongly recommended for rental cars and checkpoints.',
+        activities: [
+          { cat: 'Attractions', title: 'Table Mountain & Robben Island', desc: 'Cableway views and pivotal history.' },
+          { cat: 'Dining', title: 'Cape Winelands & Braai', desc: 'Farm-to-table tasting menus and coastal seafood.' },
+          { cat: 'Shopping', title: 'V&A Waterfront & Craft Markets', desc: 'Local art, textiles, and souvenirs.' },
+          { cat: 'Nightlife', title: 'Long Street & Camps Bay Sunset', desc: 'Cocktail decks overlooking the Twelve Apostles.' },
+          { cat: 'Beaches & Nature', title: 'Boulders Beach Penguins & Safari Parks', desc: 'Wildlife viewing and scenic coastal drives.' }
+        ],
+        rules: [
+          { sev: 'Advisory', cat: 'Safety', trigger: 'always', text: 'Use reputable rideshares at night and keep valuables out of sight.' },
+          { sev: 'Restricted', cat: 'Drones', trigger: 'drone', text: 'Strictly banned in national parks and wildlife reserves.' }
+        ]
+      }
+    ];
+
+    const SUBDIVISIONS = {
+      US: {
+        label: '3. State / Territory',
+        items: [
+          { code: 'US-AL', name: 'Alabama', cities: ['Birmingham', 'Montgomery', 'Mobile', 'Huntsville'] },
+          { code: 'US-AK', name: 'Alaska', cities: ['Anchorage', 'Fairbanks', 'Juneau', 'Sitka'] },
+          { code: 'US-AZ', name: 'Arizona', cities: ['Phoenix', 'Tucson', 'Scottsdale', 'Sedona'] },
+          { code: 'US-AR', name: 'Arkansas', cities: ['Little Rock', 'Fayetteville', 'Bentonville', 'Hot Springs'] },
+          { code: 'US-CA', name: 'California', cities: ['Los Angeles', 'San Francisco', 'San Diego', 'Sacramento', 'San Jose'] },
+          { code: 'US-CO', name: 'Colorado', cities: ['Denver', 'Colorado Springs', 'Boulder', 'Aspen'] },
+          { code: 'US-CT', name: 'Connecticut', cities: ['Hartford', 'New Haven', 'Stamford', 'Mystic'] },
+          { code: 'US-DE', name: 'Delaware', cities: ['Wilmington', 'Dover', 'Newark', 'Rehoboth Beach'] },
+          { code: 'US-FL', name: 'Florida', cities: ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Key West'] },
+          { code: 'US-GA', name: 'Georgia', cities: ['Atlanta', 'Savannah', 'Augusta', 'Athens'] },
+          { code: 'US-HI', name: 'Hawaii', cities: ['Honolulu', 'Kailua-Kona', 'Hilo', 'Lahaina'] },
+          { code: 'US-ID', name: 'Idaho', cities: ['Boise', 'Coeur d'Alene', 'Idaho Falls', 'Sun Valley'] },
+          { code: 'US-IL', name: 'Illinois', cities: ['Chicago', 'Springfield', 'Naperville', 'Rockford'] },
+          { code: 'US-IN', name: 'Indiana', cities: ['Indianapolis', 'Fort Wayne', 'South Bend', 'Bloomington'] },
+          { code: 'US-IA', name: 'Iowa', cities: ['Des Moines', 'Iowa City', 'Cedar Rapids', 'Davenport'] },
+          { code: 'US-KS', name: 'Kansas', cities: ['Wichita', 'Topeka', 'Overland Park', 'Lawrence'] },
+          { code: 'US-KY', name: 'Kentucky', cities: ['Louisville', 'Lexington', 'Bowling Green', 'Covington'] },
+          { code: 'US-LA', name: 'Louisiana', cities: ['New Orleans', 'Baton Rouge', 'Lafayette', 'Shreveport'] },
+          { code: 'US-ME', name: 'Maine', cities: ['Portland', 'Bar Harbor', 'Augusta', 'Bangor'] },
+          { code: 'US-MD', name: 'Maryland', cities: ['Baltimore', 'Annapolis', 'Frederick', 'Ocean City', 'Rockville'] },
+          { code: 'US-MA', name: 'Massachusetts', cities: ['Boston', 'Cambridge', 'Salem', 'Worcester', 'Springfield'] },
+          { code: 'US-MI', name: 'Michigan', cities: ['Detroit', 'Grand Rapids', 'Ann Arbor', 'Traverse City'] },
+          { code: 'US-MN', name: 'Minnesota', cities: ['Minneapolis', 'Saint Paul', 'Duluth', 'Rochester'] },
+          { code: 'US-MS', name: 'Mississippi', cities: ['Jackson', 'Biloxi', 'Oxford', 'Gulfport'] },
+          { code: 'US-MO', name: 'Missouri', cities: ['St. Louis', 'Kansas City', 'Branson', 'Columbia'] },
+          { code: 'US-MT', name: 'Montana', cities: ['Billings', 'Bozeman', 'Missoula', 'Helena'] },
+          { code: 'US-NE', name: 'Nebraska', cities: ['Omaha', 'Lincoln', 'Grand Island', 'Kearney'] },
+          { code: 'US-NV', name: 'Nevada', cities: ['Las Vegas', 'Reno', 'Henderson', 'Carson City'] },
+          { code: 'US-NH', name: 'New Hampshire', cities: ['Manchester', 'Concord', 'Portsmouth', 'Nashua'] },
+          { code: 'US-NJ', name: 'New Jersey', cities: ['Newark', 'Jersey City', 'Atlantic City', 'Princeton'] },
+          { code: 'US-NM', name: 'New Mexico', cities: ['Albuquerque', 'Santa Fe', 'Taos', 'Las Cruces'] },
+          { code: 'US-NY', name: 'New York', cities: ['New York City', 'Buffalo', 'Rochester', 'Albany', 'Ithaca'] },
+          { code: 'US-NC', name: 'North Carolina', cities: ['Charlotte', 'Raleigh', 'Asheville', 'Wilmington', 'Durham'] },
+          { code: 'US-ND', name: 'North Dakota', cities: ['Fargo', 'Bismarck', 'Grand Forks', 'Minot'] },
+          { code: 'US-OH', name: 'Ohio', cities: ['Columbus', 'Cleveland', 'Cincinnati', 'Toledo'] },
+          { code: 'US-OK', name: 'Oklahoma', cities: ['Oklahoma City', 'Tulsa', 'Norman', 'Stillwater'] },
+          { code: 'US-OR', name: 'Oregon', cities: ['Portland', 'Bend', 'Eugene', 'Salem'] },
+          { code: 'US-PA', name: 'Pennsylvania', cities: ['Philadelphia', 'Pittsburgh', 'Harrisburg', 'Lancaster'] },
+          { code: 'US-RI', name: 'Rhode Island', cities: ['Providence', 'Newport', 'Warwick', 'Pawtucket'] },
+          { code: 'US-SC', name: 'South Carolina', cities: ['Charleston', 'Columbia', 'Greenville', 'Myrtle Beach'] },
+          { code: 'US-SD', name: 'South Dakota', cities: ['Sioux Falls', 'Rapid City', 'Deadwood', 'Pierre'] },
+          { code: 'US-TN', name: 'Tennessee', cities: ['Nashville', 'Memphis', 'Knoxville', 'Chattanooga'] },
+          { code: 'US-TX', name: 'Texas', cities: ['Houston', 'Dallas', 'Austin', 'San Antonio', 'Fort Worth'] },
+          { code: 'US-UT', name: 'Utah', cities: ['Salt Lake City', 'Park City', 'Moab', 'St. George'] },
+          { code: 'US-VT', name: 'Vermont', cities: ['Burlington', 'Montpelier', 'Stowe', 'Woodstock'] },
+          { code: 'US-VA', name: 'Virginia', cities: ['Virginia Beach', 'Richmond', 'Alexandria', 'Charlottesville'] },
+          { code: 'US-WA', name: 'Washington', cities: ['Seattle', 'Spokane', 'Tacoma', 'Olympia'] },
+          { code: 'US-WV', name: 'West Virginia', cities: ['Charleston', 'Morgantown', 'Harpers Ferry', 'Wheeling'] },
+          { code: 'US-WI', name: 'Wisconsin', cities: ['Milwaukee', 'Madison', 'Green Bay', 'Wisconsin Dells'] },
+          { code: 'US-WY', name: 'Wyoming', cities: ['Cheyenne', 'Jackson', 'Casper', 'Cody'] },
+          { code: 'US-DC', name: 'Washington, DC', cities: ['Washington, DC'] }
+        ]
+      },
+      AU: {
+        label: '3. State / Territory',
+        items: [
+          { code: 'AU-NSW', name: 'New South Wales', cities: ['Sydney', 'Newcastle', 'Byron Bay'] },
+          { code: 'AU-VIC', name: 'Victoria', cities: ['Melbourne', 'Geelong', 'Ballarat'] },
+          { code: 'AU-QLD', name: 'Queensland', cities: ['Brisbane', 'Gold Coast', 'Cairns'] },
+          { code: 'AU-WA', name: 'Western Australia', cities: ['Perth', 'Fremantle', 'Broome'] },
+          { code: 'AU-SA', name: 'South Australia', cities: ['Adelaide', 'Glenelg'] },
+          { code: 'AU-TAS', name: 'Tasmania', cities: ['Hobart', 'Launceston'] },
+          { code: 'AU-ACT', name: 'Australian Capital Territory', cities: ['Canberra'] },
+          { code: 'AU-NT', name: 'Northern Territory', cities: ['Darwin', 'Alice Springs'] }
+        ]
+      },
+      BR: {
+        label: '3. State / District',
+        items: [
+          { code: 'BR-RJ', name: 'Rio de Janeiro', cities: ['Rio de Janeiro', 'Niterói', 'Búzios'] },
+          { code: 'BR-SP', name: 'São Paulo', cities: ['São Paulo', 'Campinas', 'Santos'] },
+          { code: 'BR-BA', name: 'Bahia', cities: ['Salvador', 'Porto Seguro'] },
+          { code: 'BR-SC', name: 'Santa Catarina', cities: ['Florianópolis', 'Balneário Camboriú'] },
+          { code: 'BR-MG', name: 'Minas Gerais', cities: ['Belo Horizonte', 'Ouro Preto'] },
+          { code: 'BR-CE', name: 'Ceará', cities: ['Fortaleza', 'Jericoacoara'] },
+          { code: 'BR-PE', name: 'Pernambuco', cities: ['Recife', 'Olinda'] },
+          { code: 'BR-PR', name: 'Paraná', cities: ['Curitiba', 'Foz do Iguaçu'] },
+          { code: 'BR-AM', name: 'Amazonas', cities: ['Manaus'] },
+          { code: 'BR-DF', name: 'Federal District', cities: ['Brasília'] }
+        ]
+      },
+      JP: {
+        label: '3. Prefecture',
+        items: [
+          { code: 'JP-13', name: 'Tokyo', cities: ['Tokyo', 'Shibuya', 'Shinjuku'] },
+          { code: 'JP-26', name: 'Kyoto', cities: ['Kyoto', 'Uji'] },
+          { code: 'JP-27', name: 'Osaka', cities: ['Osaka', 'Sakai'] },
+          { code: 'JP-01', name: 'Hokkaido', cities: ['Sapporo', 'Otaru', 'Hakodate'] },
+          { code: 'JP-40', name: 'Fukuoka', cities: ['Fukuoka', 'Kitakyushu'] },
+          { code: 'JP-23', name: 'Aichi', cities: ['Nagoya'] },
+          { code: 'JP-14', name: 'Kanagawa', cities: ['Yokohama', 'Kamakura'] },
+          { code: 'JP-28', name: 'Hyogo', cities: ['Kobe', 'Himeji'] },
+          { code: 'JP-34', name: 'Hiroshima', cities: ['Hiroshima', 'Miyajima'] },
+          { code: 'JP-47', name: 'Okinawa', cities: ['Naha'] }
+        ]
+      },
+      ES: {
+        label: '3. Autonomous Community',
+        items: [
+          { code: 'ES-CT', name: 'Catalonia', cities: ['Barcelona', 'Girona', 'Sitges'] },
+          { code: 'ES-MD', name: 'Community of Madrid', cities: ['Madrid', 'Toledo Day Trip'] },
+          { code: 'ES-AN', name: 'Andalusia', cities: ['Seville', 'Granada', 'Málaga'] },
+          { code: 'ES-VC', name: 'Valencian Community', cities: ['Valencia', 'Alicante'] },
+          { code: 'ES-PV', name: 'Basque Country', cities: ['San Sebastián', 'Bilbao'] },
+          { code: 'ES-GA', name: 'Galicia', cities: ['Santiago de Compostela', 'A Coruña'] },
+          { code: 'ES-IB', name: 'Balearic Islands', cities: ['Palma de Mallorca', 'Ibiza'] },
+          { code: 'ES-CN', name: 'Canary Islands', cities: ['Tenerife', 'Las Palmas'] }
+        ]
+      },
+      TH: {
+        label: '3. Province',
+        items: [
+          { code: 'TH-10', name: 'Bangkok', cities: ['Bangkok'] },
+          { code: 'TH-50', name: 'Chiang Mai', cities: ['Chiang Mai'] },
+          { code: 'TH-83', name: 'Phuket', cities: ['Phuket Town', 'Patong'] },
+          { code: 'TH-81', name: 'Krabi', cities: ['Krabi Town', 'Ao Nang'] },
+          { code: 'TH-20', name: 'Chonburi', cities: ['Pattaya'] },
+          { code: 'TH-84', name: 'Surat Thani', cities: ['Koh Samui'] },
+          { code: 'TH-14', name: 'Phra Nakhon Si Ayutthaya', cities: ['Ayutthaya'] },
+          { code: 'TH-57', name: 'Chiang Rai', cities: ['Chiang Rai'] }
+        ]
+      },
+      AE: {
+        label: '3. Emirate',
+        items: [
+          { code: 'AE-AZ', name: 'Abu Dhabi', cities: ['Abu Dhabi', 'Al Ain'] },
+          { code: 'AE-DU', name: 'Dubai', cities: ['Dubai'] },
+          { code: 'AE-SH', name: 'Sharjah', cities: ['Sharjah'] },
+          { code: 'AE-AJ', name: 'Ajman', cities: ['Ajman'] },
+          { code: 'AE-UQ', name: 'Umm Al Quwain', cities: ['Umm Al Quwain'] },
+          { code: 'AE-RK', name: 'Ras Al Khaimah', cities: ['Ras Al Khaimah'] },
+          { code: 'AE-FU', name: 'Fujairah', cities: ['Fujairah'] }
+        ]
+      },
+      ZA: {
+        label: '3. Province',
+        items: [
+          { code: 'ZA-WC', name: 'Western Cape', cities: ['Cape Town', 'Stellenbosch', 'Knysna'] },
+          { code: 'ZA-GP', name: 'Gauteng', cities: ['Johannesburg', 'Pretoria'] },
+          { code: 'ZA-KZN', name: 'KwaZulu-Natal', cities: ['Durban', 'Umhlanga'] },
+          { code: 'ZA-EC', name: 'Eastern Cape', cities: ['Gqeberha', 'Jeffreys Bay'] },
+          { code: 'ZA-MP', name: 'Mpumalanga', cities: ['Mbombela', 'Hazyview'] },
+          { code: 'ZA-LP', name: 'Limpopo', cities: ['Polokwane'] },
+          { code: 'ZA-NW', name: 'North West', cities: ['Rustenburg'] },
+          { code: 'ZA-FS', name: 'Free State', cities: ['Bloemfontein'] },
+          { code: 'ZA-NC', name: 'Northern Cape', cities: ['Kimberley'] }
+        ]
+      },
+      IS: {
+        label: '3. Region',
+        items: [
+          { code: 'IS-1', name: 'Capital Region', cities: ['Reykjavik', 'Kópavogur'] },
+          { code: 'IS-8', name: 'Southern Region', cities: ['Vik', 'Selfoss'] },
+          { code: 'IS-6', name: 'Northeastern Region', cities: ['Akureyri', 'Húsavík'] },
+          { code: 'IS-2', name: 'Southern Peninsula', cities: ['Keflavík', 'Grindavík'] },
+          { code: 'IS-3', name: 'Western Region', cities: ['Borgarnes'] },
+          { code: 'IS-4', name: 'Westfjords', cities: ['Ísafjörður'] },
+          { code: 'IS-5', name: 'Northwestern Region', cities: ['Sauðárkrókur'] },
+          { code: 'IS-7', name: 'Eastern Region', cities: ['Egilsstaðir'] }
+        ]
+      }
+    };
+
+    const CITY_SAFETY = {
+      'Tokyo': { score: 74.9, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 74.9/100' },
+      'Osaka': { score: 67.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 67.0/100' },
+      'Madrid': { score: 71.3, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 71.3/100' },
+      'San Sebastián': { score: 69.5, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 69.5/100' },
+      'Málaga': { score: 69.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 69.0/100' },
+      'Alicante': { score: 66.0, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 66.0/100' },
+      'Valencia': { score: 65.3, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 65.3/100' },
+      'Seville': { score: 64.6, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.6/100' },
+      'Palma de Mallorca': { score: 64.3, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.3/100' },
+      'Reykjavik': { score: 76.0, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 76.0/100' },
+      'Chiang Mai': { score: 77.9, tier: 1, note: 'Very safe — Numbeo 2026 Safety Index: 77.9/100' },
+      'Bangkok': { score: 61.8, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.8/100' },
+      'Rio de Janeiro': { score: 24.6, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 24.6/100' },
+      'Fortaleza': { score: 24.1, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 24.1/100' },
+      'Salvador': { score: 23.5, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 23.5/100' },
+      'Canberra': { score: 71.8, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 71.8/100' },
+      'Adelaide': { score: 66.8, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.8/100' },
+      'Hobart': { score: 66.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.0/100' },
+      'Sydney': { score: 66.0, tier: 1, note: 'Safe — Numbeo 2026 Safety Index: 66.0/100' },
+      'Brisbane': { score: 61.8, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.8/100' },
+      'Abu Dhabi': { score: 88.9, tier: 1, note: 'Local crime very low (Numbeo 2026: 88.9/100) — check geopolitical advisory' },
+      'Sharjah': { score: 84.5, tier: 1, note: 'Local crime very low (Numbeo 2026: 84.5/100) — check geopolitical advisory' },
+      'Dubai': { score: 83.9, tier: 1, note: 'Local crime very low (Numbeo 2026: 83.9/100) — check geopolitical advisory' },
+      'Cape Town': { score: 26.4, tier: 3, note: 'High caution — Numbeo 2026 Safety Index: 26.4/100' },
+      'Durban': { score: 19.5, tier: 4, note: 'Severe caution — Numbeo 2026 Safety Index: 19.5/100' },
+      'Johannesburg': { score: 19.2, tier: 4, note: 'Severe caution — Numbeo 2026 Safety Index: 19.2/100' },
+      'Virginia Beach': { score: 78.0, tier: 1, note: 'America’s safest big city (SmartAsset 2026)' },
+      'Honolulu': { score: 74.0, tier: 1, note: 'Top 5 safest U.S. big city (SmartAsset 2026)' },
+      'Salt Lake City': { score: 64.1, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 64.1/100' },
+      'Madison': { score: 63.5, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 63.5/100' },
+      'Boise': { score: 61.6, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.6/100' },
+      'Pittsburgh': { score: 61.4, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 61.4/100' },
+      'San Diego': { score: 60.4, tier: 2, note: 'Moderate — Numbeo 2026 Safety Index: 60.4/100' },
+      'Houston': { score: 35.0, tier: 3, note: 'Higher crime cost per resident (MoneyGeek 2026)' },
+      'Chicago': { score: 38.0, tier: 3, note: 'Higher crime cost per resident (MoneyGeek 2026)' },
+      'Memphis': { score: 20.0, tier: 4, note: 'Ranked least safe U.S. big city (SmartAsset 2026)' },
+      'Birmingham': { score: 20.0, tier: 4, note: 'Highest crime cost per resident (MoneyGeek 2026)' },
+      'Baltimore': { score: 28.9, tier: 4, note: 'Numbeo 2026 Safety Index: 28.87/100 (Crime 71.13) — varies heavily by neighborhood' }
+    };
+
+    const GEAR_SLOTS = [
+      { id: 'adapter', icon: '🔌', name: { necessity: 'Single-Region Plug Adapter', budget: 'Universal USB-C Travel Adapter', comfort: 'GaN 65W Dual-Voltage Charger' }, price: { necessity: 9, budget: 24, comfort: 58 }, oz: { necessity: 1.8, budget: 4.2, comfort: 6.1 } },
+      { id: 'powerbank', icon: '🔋', name: { necessity: '5,000mAh Pocket Power Bank', budget: '10,000mAh Slim PD Power Bank', comfort: '20,000mAh Fast-Charge Pack' }, price: { necessity: 16, budget: 29, comfort: 65 }, oz: { necessity: 4.5, budget: 6.8, comfort: 12.2 } },
+      { id: 'shell', icon: '🧥', name: { necessity: 'Packable Rain Poncho', budget: 'Lightweight Rain Shell Jacket', comfort: '3-Layer Waterproof Technical Shell' }, price: { necessity: 8, budget: 48, comfort: 165 }, oz: { necessity: 3.0, budget: 10.5, comfort: 13.8 } },
+      { id: 'water', icon: '💧', name: { necessity: 'BPA-Free Refill Bottle', budget: 'Insulated Stainless Bottle', comfort: 'UV / Microfilter Purifier Bottle' }, price: { necessity: 10, budget: 24, comfort: 79 }, oz: { necessity: 4.0, budget: 9.5, comfort: 11.2 } },
+      { id: 'security', icon: '🔒', name: { necessity: 'Luggage Padlock', budget: 'TSA Lock + RFID Card Sleeve', comfort: 'Waterproof RFID Folio + Heavy Lock' }, price: { necessity: 7, budget: 18, comfort: 44 }, oz: { necessity: 1.5, budget: 3.1, comfort: 6.4 } },
+      { id: 'bag', icon: '🎒', name: { necessity: '30L Simple Travel Backpack', budget: '40L Clamshell Carry-On Pack', comfort: '40L Weatherproof Ergonomic Pack' }, price: { necessity: 32, budget: 79, comfort: 195 }, oz: { necessity: 24.0, budget: 36.0, comfort: 42.0 } }
+    ];
+
+    const COUNTRY_PACKING = {
+      JP: [
+        { id: 'jp_shoes', icon: '👟', name: { necessity: 'Slip-On Walking Shoes', budget: 'Broken-In Slip-On Sneakers', comfort: 'Cushioned Slip-On Trainers' }, price: { necessity: 45, budget: 85, comfort: 140 }, oz: { necessity: 16, budget: 18, comfort: 20 } },
+        { id: 'jp_towel', icon: '🧻', name: { necessity: 'Pocket Hand Towel', budget: 'Quick-Dry Hand Towel + Bag', comfort: 'Imabari Cotton Towel + Trash Pouch' }, price: { necessity: 6, budget: 14, comfort: 28 }, oz: { necessity: 1.2, budget: 2.0, comfort: 2.8 } },
+        { id: 'jp_cash', icon: '💴', name: { necessity: 'Coin Pouch', budget: 'Yen Coin Pouch + Card Sleeve', comfort: 'RFID Coin & Passport Folio' }, price: { necessity: 8, budget: 18, comfort: 44 }, oz: { necessity: 1.5, budget: 2.6, comfort: 4.5 } },
+        { id: 'jp_power', icon: '🔌', name: { necessity: '3-to-2 Prong Ground Adapter', budget: '100V Compact USB Adapter', comfort: 'Dual-Port Travel Charger + Cable' }, price: { necessity: 7, budget: 22, comfort: 49 }, oz: { necessity: 1.4, budget: 3.5, comfort: 5.8 } },
+        { id: 'jp_bank', icon: '🔋', name: { necessity: '5,000mAh Carry-On Bank', budget: '10,000mAh Slim Power Bank', comfort: '20,000mAh Fast-Charge Bank' }, price: { necessity: 16, budget: 29, comfort: 65 }, oz: { necessity: 4.5, budget: 6.8, comfort: 12.2 } },
+        { id: 'jp_pack', icon: '🎒', name: { necessity: 'Compact Daypack', budget: 'Light Carry-On Backpack', comfort: '40L Clamshell Carry-On Pack' }, price: { necessity: 28, budget: 79, comfort: 165 }, oz: { necessity: 18, budget: 32, comfort: 40 } }
+      ],
+      IS: [
+        { id: 'is_shell', icon: '🧥', name: { necessity: 'Rain Poncho', budget: 'Seam-Sealed Rain Jacket', comfort: '3-Layer Waterproof Shell + Pants' }, price: { necessity: 12, budget: 75, comfort: 240 }, oz: { necessity: 4, budget: 12, comfort: 22 } },
+        { id: 'is_base', icon: '🧶', name: { necessity: 'Synthetic Thermal Top', budget: 'Merino/Synth Base Set', comfort: 'Heavyweight Merino Base + Mid' }, price: { necessity: 25, budget: 65, comfort: 145 }, oz: { necessity: 7, budget: 11, comfort: 18 } },
+        { id: 'is_boots', icon: '🥾', name: { necessity: 'Water-Resistant Shoes', budget: 'Waterproof Grip Hiking Boots', comfort: 'Insulated Trail Boots + Wool Socks' }, price: { necessity: 55, budget: 125, comfort: 210 }, oz: { necessity: 26, budget: 34, comfort: 40 } },
+        { id: 'is_swim', icon: '🏊', name: { necessity: 'Swimsuit', budget: 'Swimsuit + Microfiber Towel', comfort: 'Lagoon Kit + Dry Robe Towel' }, price: { necessity: 20, budget: 38, comfort: 85 }, oz: { necessity: 5, budget: 9, comfort: 15 } },
+        { id: 'is_plug', icon: '🔌', name: { necessity: 'Type F Adapter', budget: 'Type F 220V USB Adapter', comfort: 'Universal Adapter + 10K Bank' }, price: { necessity: 9, budget: 24, comfort: 62 }, oz: { necessity: 2, budget: 4, comfort: 10 } },
+        { id: 'is_care', icon: '🧴', name: { necessity: 'Lip Balm', budget: 'SPF Lip Balm + Moisturizer', comfort: 'Barrier Cream + UV Sunglasses' }, price: { necessity: 6, budget: 19, comfort: 55 }, oz: { necessity: 1.5, budget: 4, comfort: 6 } }
+      ],
+      TH: [
+        { id: 'th_modest', icon: '👕', name: { necessity: 'Shoulder/Knee Cover', budget: 'Breathable Temple Layers + Sarong', comfort: 'Linen Temple Set + Packable Scarf' }, price: { necessity: 18, budget: 42, comfort: 95 }, oz: { necessity: 6, budget: 10, comfort: 12 } },
+        { id: 'th_bugs', icon: '🦟', name: { necessity: 'Bug Spray', budget: 'DEET/Picaridin Spray + SPF 30+', comfort: 'Repellent + Reef SPF + Electrolytes' }, price: { necessity: 12, budget: 28, comfort: 52 }, oz: { necessity: 4, budget: 8, comfort: 12 } },
+        { id: 'th_drybag', icon: '💧', name: { necessity: 'Phone Pouch', budget: '10L Boat Dry Bag', comfort: 'Roll-Top Dry Bag + Filter Bottle' }, price: { necessity: 8, budget: 22, comfort: 68 }, oz: { necessity: 2, budget: 6, comfort: 13 } },
+        { id: 'th_sandals', icon: '🩴', name: { necessity: 'Slip-On Sandals', budget: 'Walking Sandals + Water Shoes', comfort: 'Arch-Support Sandals + Packable Flats' }, price: { necessity: 15, budget: 48, comfort: 110 }, oz: { necessity: 8, budget: 14, comfort: 18 } },
+        { id: 'th_cash', icon: '💵', name: { necessity: 'Small Bills Pouch', budget: 'Cash Wallet + Tissue/Gel Kit', comfort: 'RFID Travel Wallet + Med Pouch' }, price: { necessity: 8, budget: 19, comfort: 42 }, oz: { necessity: 2, budget: 4, comfort: 6 } },
+        { id: 'th_power', icon: '🔋', name: { necessity: 'Universal Plug', budget: '220V Adapter + 10K Bank', comfort: 'GaN Adapter + 20K Power Bank' }, price: { necessity: 16, budget: 45, comfort: 98 }, oz: { necessity: 4, budget: 10, comfort: 17 } }
+      ],
+      AE: [
+        { id: 'ae_modest', icon: '👔', name: { necessity: 'Conservative Shirt/Pants', budget: 'Breathable Modest Layers', comfort: 'Lightweight Linen Sets + Scarf' }, price: { necessity: 24, budget: 55, comfort: 125 }, oz: { necessity: 8, budget: 13, comfort: 16 } },
+        { id: 'ae_sun', icon: '☀️', name: { necessity: 'SPF Sunscreen', budget: 'SPF 50 + Lip Balm + Aloe', comfort: 'Desert UV Kit + Polarized Shades' }, price: { necessity: 12, budget: 29, comfort: 78 }, oz: { necessity: 4, budget: 8, comfort: 11 } },
+        { id: 'ae_plug', icon: '🔌', name: { necessity: 'Type G Adapter', budget: 'Type G + USB-C Charger', comfort: 'Dual Type G Adapters + Cable Kit' }, price: { necessity: 10, budget: 26, comfort: 54 }, oz: { necessity: 2.5, budget: 5, comfort: 9 } },
+        { id: 'ae_bottle', icon: '💧', name: { necessity: 'Refill Bottle', budget: 'Insulated Bottle + Electrolytes', comfort: 'Chilled Flask + Hydration Tabs' }, price: { necessity: 12, budget: 28, comfort: 52 }, oz: { necessity: 5, budget: 10, comfort: 12 } },
+        { id: 'ae_bank', icon: '🔋', name: { necessity: '5,000mAh Bank', budget: '10,000mAh Slim Bank', comfort: '20,000mAh MagSafe/USB-C Pack' }, price: { necessity: 16, budget: 32, comfort: 69 }, oz: { necessity: 4.5, budget: 7, comfort: 12 } },
+        { id: 'ae_bag', icon: '🎒', name: { necessity: 'Daypack', budget: 'Carry-On Pack + Packing Cubes', comfort: '40L Carry-On + Tech Organizer' }, price: { necessity: 30, budget: 82, comfort: 175 }, oz: { necessity: 18, budget: 34, comfort: 44 } }
+      ]
+    };
+
+    const CAT_STYLES = {
+      'Attractions': { bg: 'bg-indigo-50 text-indigo-700 border-indigo-100', icon: '🏛️' },
+      'Dining': { bg: 'bg-amber-50 text-amber-700 border-amber-100', icon: '🍜' },
+      'Shopping': { bg: 'bg-pink-50 text-pink-700 border-pink-100', icon: '🛍️' },
+      'Nightlife': { bg: 'bg-violet-50 text-violet-700 border-violet-100', icon: '🌙' },
+      'Beaches & Nature': { bg: 'bg-emerald-50 text-emerald-700 border-emerald-100', icon: '🌿' }
+    };
+
+    const STORAGE_KEY = 'packright_superapp_v1';
+    const state = {
+      region: 'All',
+      countryCode: 'JP',
+      subdivisionCode: 'JP-13',
+      city: 'Tokyo',
+      actFilter: 'All',
+      tier: 'budget',
+      owned: {},
+      drone: false, meds: false, car: false,
+      savedTrips: [],
+      itinerary: [{ day: 1, city: 'Tokyo', text: 'Arrive, pick up IC transit card, explore Shinjuku.' }],
+      community: [
+        { author: 'Alex M.', city: 'Tokyo', rating: 5, text: 'Suica on Apple Wallet saved so much time at station gates!' },
+        { author: 'Maya K.', city: 'Barcelona', rating: 4, text: 'Book Sagrada Familia tickets early and keep a crossbody bag in crowded metros.' }
+      ],
+      plan: 'free'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.savedTrips) state.savedTrips = parsed.savedTrips;
+        if (parsed.itinerary) state.itinerary = parsed.itinerary;
+        if (parsed.community) state.community = parsed.community;
+        if (parsed.owned) state.owned = parsed.owned;
+        if (parsed.plan === 'free' || parsed.plan === 'premium') state.plan = parsed.plan;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          savedTrips: state.savedTrips,
+          itinerary: state.itinerary,
+          community: state.community,
+          owned: state.owned,
+          plan: state.plan
+        }));
+      } catch (e) {}
+    }
+
+    function currentCountry() {
+      return COUNTRIES_DB.find(c => c.code === state.countryCode) || COUNTRIES_DB[0];
+    }
+
+    function currentPackingList(countryCode) {
+      return COUNTRY_PACKING[countryCode] || GEAR_SLOTS;
+    }
+
+    function currentSubdivisionConfig() {
+      return SUBDIVISIONS[state.countryCode] || null;
+    }
+
+    function currentSubdivision() {
+      const cfg = currentSubdivisionConfig();
+      if (!cfg) return null;
+      return cfg.items.find(item => item.code === state.subdivisionCode) || cfg.items[0];
+    }
+
+    function activeCity() { return state.city; }
+
+    function activeLocationLabel() {
+      const c = currentCountry();
+      const sub = currentSubdivision();
+      return sub ? `${activeCity()}, ${sub.name}, ${c.name}` : `${activeCity()}, ${c.name}`;
+    }
+
+    function populateCountries() {
+      const sel = document.getElementById('countrySelect');
+      const list = state.region === 'All' ? COUNTRIES_DB : COUNTRIES_DB.filter(c => c.region === state.region);
+      sel.innerHTML = list.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
+      if (!list.find(c => c.code === state.countryCode)) state.countryCode = list[0].code;
+      sel.value = state.countryCode;
+      populateSubdivisionsAndCities();
+    }
+
+    function populateSubdivisionsAndCities() {
+      const cfg = currentSubdivisionConfig();
+      const subWrap = document.getElementById('subdivisionFieldWrap');
+      const subLabel = document.getElementById('subdivisionFieldLabel');
+      const subSel = document.getElementById('subdivisionSelect');
+      const cityWrap = document.getElementById('cityFieldWrap');
+      const cityLabel = document.getElementById('cityFieldLabel');
+      const citySel = document.getElementById('citySelect');
+
+      if (cfg) {
+        subWrap.classList.remove('hidden');
+        cityWrap.className = 'md:col-span-3 space-y-1';
+        subLabel.textContent = cfg.label;
+        cityLabel.textContent = '4. City';
+        subSel.innerHTML = cfg.items.map(item => `<option value="${item.code}">${item.name}</option>`).join('');
+        if (!cfg.items.find(item => item.code === state.subdivisionCode)) {
+          state.subdivisionCode = state.countryCode === 'US' && cfg.items.find(i => i.code === 'US-MD')
+            ? 'US-MD'
+            : cfg.items[0].code;
+        }
+        subSel.value = state.subdivisionCode;
+        const sub = currentSubdivision();
+        citySel.innerHTML = sub.cities.map(city => `<option value="${city}">${city}</option>`).join('');
+        if (!sub.cities.includes(state.city)) state.city = sub.cities[0];
+        citySel.value = state.city;
+      } else {
+        subWrap.classList.add('hidden');
+        cityWrap.className = 'md:col-span-6 space-y-1';
+        cityLabel.textContent = '3. City';
+        citySel.innerHTML = '';
+      }
+    }
+
+    function isPremium() { return state.plan === 'premium'; }
+
+    function updatePlanStatus() {
+      const status = document.getElementById('planStatus');
+      if (!status) return;
+      status.innerHTML = isPremium()
+        ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-300"></span>PREMIUM PLAN'
+        : '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>FREE PLAN';
+      status.className = isPremium()
+        ? 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold tracking-wide'
+        : 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-emerald-300 border border-white/10 text-[11px] font-bold tracking-wide';
+    }
+
+    function openPlans() {
+      const modal = document.getElementById('plansModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('planMessage').classList.add('hidden');
+      document.getElementById('choosePremiumBtn').textContent = isPremium() ? 'Premium Selected' : 'Choose Premium';
+      document.getElementById('chooseFreeBtn').textContent = isPremium() ? 'Switch to Free' : 'Continue with Free';
+    }
+
+    function closePlans() {
+      const modal = document.getElementById('plansModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function escapeAttr(str) {
+      return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      updatePlanStatus();
+      const c = currentCountry();
+      const sub = currentSubdivision();
+      const city = activeCity();
+      const fullLabel = activeLocationLabel();
+      const packingList = currentPackingList(c.code);
+
+      document.getElementById('destFlag').textContent = c.flag;
+      document.getElementById('destHeadline').textContent = fullLabel;
+      document.getElementById('destSub').textContent = `${c.region}${sub ? ` · ${sub.name}` : ''} · Plug: ${c.plug} (${c.voltage}) · Tap Water: ${c.tapWaterSafe ? 'Safe' : 'Filter / Bottled'}`;
+
+      const badge = document.getElementById('dangerBadge');
+      const cityRisk = CITY_SAFETY[city];
+      const tierStyles = {
+        1: ['Low Risk (City)', 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'],
+        2: ['Moderate Caution', 'bg-amber-500/20 text-amber-200 border-amber-400/40'],
+        3: ['High Caution', 'bg-orange-500/20 text-orange-200 border-orange-400/40'],
+        4: ['Severe Caution', 'bg-rose-500/25 text-rose-200 border-rose-400/40']
+      };
+      if (cityRisk) {
+        badge.textContent = `${tierStyles[cityRisk.tier][0]} · ${cityRisk.score}/100`;
+        badge.title = cityRisk.note;
+        badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help ${tierStyles[cityRisk.tier][1]}`;
+      } else {
+        const levels = {
+          0: ['Domestic (Not Rated)', 'bg-white/10 text-slate-200 border-white/20'],
+          1: ['Level 1 — Normal', 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'],
+          2: ['Level 2 — Caution', 'bg-amber-500/20 text-amber-200 border-amber-400/40'],
+          3: ['Level 3 — Reconsider', 'bg-orange-500/20 text-orange-200 border-orange-400/40'],
+          4: ['Level 4 — Do Not Travel', 'bg-rose-500/25 text-rose-200 border-rose-400/40']
+        };
+        badge.textContent = levels[c.dangerLevel][0];
+        badge.title = `${c.dangerReason} (Source: U.S. State Dept., ${c.dangerUpdated})`;
+        badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border shadow-sm cursor-help ${levels[c.dangerLevel][1]}`;
+      }
+
+      document.getElementById('exploreTitle').textContent = `Things to Do in ${city}`;
+      document.getElementById('exploreCulture').textContent = c.culture;
+      const acts = state.actFilter === 'All' ? c.activities : c.activities.filter(a => a.cat === state.actFilter);
+      document.getElementById('thingsToDoGrid').innerHTML = acts.map(a => {
+        const st = CAT_STYLES[a.cat] || { bg: 'bg-slate-100 text-slate-700 border-slate-200', icon: '📍' };
+        return `
+          <div class="glass-card card-hover rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${st.bg}">${st.icon} ${a.cat}</span>
+              <h4 class="text-base font-extrabold text-slate-900 leading-snug">${a.title}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">${a.desc}</p>
+            </div>
+            <button onclick="quickAddItin('${escapeAttr(a.title)}')" class="self-start inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 pt-1 transition-smooth">+ Add to Day 1 Itinerary</button>
+          </div>
+        `;
+      }).join('');
+
+      const hasCustomPack = Boolean(COUNTRY_PACKING[c.code]);
+      document.getElementById('gearSectionTitle').textContent = hasCustomPack
+        ? `${c.flag} ${c.name} Packing List & Gear Tier`
+        : 'Personal Profile & Gear Tier';
+      document.getElementById('gearSectionSub').textContent = hasCustomPack
+        ? `Tailored essentials for ${c.name} (${c.plug}, ${c.voltage}) plus live compliance alerts.`
+        : 'Toggle optional gear to trigger live country-specific legal alerts.';
+
+      const activeRules = c.rules.filter(r => r.trigger === 'always' || (r.trigger === 'drone' && state.drone) || (r.trigger === 'meds' && state.meds));
+      if (state.car) activeRules.unshift({ sev: 'Mandatory / Strict', cat: 'Driving / IDP', text: c.idpNote });
+
+      document.getElementById('gearAlertCount').textContent = `${activeRules.length} Active`;
+      document.getElementById('complianceAlertsBox').innerHTML = activeRules.map(r => `
+        <div class="glass-card rounded-2xl border-l-4 ${r.sev === 'Mandatory / Strict' ? 'border-l-rose-500 bg-rose-50/60' : 'border-l-amber-500 bg-amber-50/60'} p-4 text-xs sm:text-sm shadow-sm">
+          <strong class="text-slate-900">[${r.sev}] ${r.cat}:</strong> <span class="text-slate-700">${r.text}</span>
+        </div>
+      `).join('');
+
+      let neededCost = 0, totalOz = 0, ownedCount = 0;
+      packingList.forEach(s => {
+        const isOwned = Boolean(state.owned[s.id]);
+        if (isOwned) ownedCount++; else neededCost += s.price[state.tier];
+        totalOz += s.oz[state.tier];
+      });
+      document.getElementById('gearCostTotal').textContent = `$${neededCost}`;
+      document.getElementById('gearWeightTotal').textContent = `${totalOz.toFixed(1)} oz`;
+      document.getElementById('gearOwnedTotal').textContent = `${ownedCount} / ${packingList.length}`;
+
+      document.getElementById('gearGrid').innerHTML = packingList.map(s => {
+        const isOwned = Boolean(state.owned[s.id]);
+        return `
+          <div class="glass-card card-hover rounded-2xl ${isOwned ? 'border-emerald-300 bg-emerald-50/40' : ''} p-5 space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-lg shrink-0">${s.icon}</span>
+                <h4 class="text-sm font-bold text-slate-900 leading-snug ${isOwned ? 'line-through text-slate-400' : ''}">${s.name[state.tier]}</h4>
+              </div>
+              <span class="text-xs font-extrabold bg-slate-900 text-white px-2.5 py-1 rounded-lg shrink-0">$${s.price[state.tier]}</span>
+            </div>
+            <p class="text-xs text-slate-500 pl-11">${s.oz[state.tier].toFixed(1)} oz · ${state.tier.toUpperCase()} tier</p>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pl-11">
+              <input type="checkbox" data-owned="${s.id}" ${isOwned ? 'checked' : ''} class="gear-own-cb rounded text-emerald-600 focus:ring-emerald-500" />
+              <span>${isOwned ? 'Owned' : 'Mark as Owned'}</span>
+            </label>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.gear-own-cb').forEach(cb => {
+        cb.addEventListener('change', e => {
+          state.owned[e.target.dataset.owned] = e.target.checked;
+          saveState(); renderAll();
+        });
+      });
+
+      document.getElementById('staysTitle').textContent = `Hotels & Stays in ${city}`;
+      const qCity = encodeURIComponent(fullLabel);
+      document.getElementById('staysGrid').innerHTML = [
+        { icon: '🛏️', tier: 'Budget / Hostels', desc: 'Smart boutique hostels, guesthouses & transit hotels.', link: `https://www.booking.com/searchresults.html?ss=${qCity}` },
+        { icon: '🏨', tier: 'Mid-Range Hotels', desc: '4-star central stays with breakfast & top transit access.', link: `https://www.expedia.com/Hotel-Search?destination=${qCity}` },
+        { icon: '🌴', tier: 'Resorts & Luxury', desc: '5-star skyline towers, beachfront resorts & spas.', link: `https://www.google.com/travel/hotels/${qCity}` }
+      ].map(s => `
+        <div class="glass-card card-hover rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-xl">${s.icon}</span>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 pt-1">${s.tier}</p>
+            <h4 class="text-base font-extrabold text-slate-900">${city} ${s.tier.split(' ')[0]} Stays</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+          </div>
+          <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="self-start inline-block px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-smooth">Search Live Rates &rarr;</a>
+        </div>
+      `).join('');
+
+      document.getElementById('transitTitle').textContent = `Flights & Local Transport — ${city}`;
+      document.getElementById('transitTipText').textContent = c.transportTip;
+      document.getElementById('transitCards').innerHTML = [
+        { icon: '✈️', title: 'Flights', desc: `Compare round-trip flights into ${city}.`, url: `https://www.google.com/travel/flights?q=Flights+to+${qCity}` },
+        { icon: '🚗', title: 'Rental Cars', desc: c.idpNote, url: `https://www.kayak.com/cars/${qCity}` },
+        { icon: '🚄', title: 'Trains & Passes', desc: 'Search regional rail & airport express routes.', url: `https://www.rome2rio.com/s/${qCity}` },
+        { icon: '🗺️', title: 'Local Transit Info', desc: 'Check metro maps & contactless payment tips.', url: `https://www.google.com/maps/search/${qCity}+transit` }
+      ].map(t => `
+        <div class="glass-card card-hover rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-xl">${t.icon}</span>
+            <h4 class="text-sm font-extrabold text-slate-900 pt-1">${t.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${t.desc}</p>
+          </div>
+          <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-600 hover:text-indigo-800">Open Search &rarr;</a>
+        </div>
+      `).join('');
+
+      document.getElementById('itineraryList').innerHTML = state.itinerary.length
+        ? state.itinerary.sort((a, b) => a.day - b.day).map((item, idx) => `
+          <div class="flex items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-xl px-4 py-3 text-sm shadow-sm">
+            <span class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold">Day ${item.day}</span>
+              <span class="text-xs font-semibold text-slate-400">${item.city}</span>
+              <span class="text-slate-800 font-medium">${item.text}</span>
+            </span>
+            <button onclick="removeItin(${idx})" class="w-7 h-7 rounded-full hover:bg-rose-50 text-sm font-bold text-rose-500 hover:text-rose-700 flex items-center justify-center transition-smooth">&times;</button>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-slate-400 py-2">No itinerary items yet. Add one above!</p>';
+
+      document.getElementById('savedTripsList').innerHTML = state.savedTrips.length
+        ? state.savedTrips.map(t => `<span class="px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold shadow-sm">📍 ${t}</span>`).join('')
+        : '<p class="text-xs text-slate-400">No saved destinations yet.</p>';
+
+      document.getElementById('communityFeed').innerHTML = state.community.map(p => `
+        <div class="glass-card card-hover rounded-2xl p-5 space-y-2.5">
+          <div class="flex justify-between items-center text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-emerald-400 text-white font-bold flex items-center justify-center text-[11px]">${p.author.charAt(0).toUpperCase()}</span>
+              <strong class="text-slate-900 font-bold">${p.author}</strong>
+            </div>
+            <span class="text-amber-500 font-bold">${'★'.repeat(p.rating)} <span class="text-slate-400 font-medium">(${p.city})</span></span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function quickAddItin(title) {
+      if (!isPremium() && state.itinerary.length >= 5) {
+        alert('The Free plan includes up to 5 itinerary items. Upgrade to Premium for unlimited itinerary items.');
+        openPlans();
+        return;
+      }
+      state.itinerary.push({ day: 1, city: activeCity(), text: title });
+      saveState(); renderAll();
+      alert(`Added "${title}" to your Day 1 itinerary!`);
+    }
+
+    function removeItin(idx) { state.itinerary.splice(idx, 1); saveState(); renderAll(); }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => {
+          b.className = 'nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth text-slate-300 hover:text-white hover:bg-white/10';
+        });
+        btn.className = 'nav-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-smooth bg-indigo-600 text-white shadow-sm';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('regionFilter').addEventListener('change', e => { state.region = e.target.value; populateCountries(); renderAll(); });
+    document.getElementById('countrySelect').addEventListener('change', e => { state.countryCode = e.target.value; state.subdivisionCode = ''; populateSubdivisionsAndCities(); renderAll(); });
+    document.getElementById('subdivisionSelect').addEventListener('change', e => { state.subdivisionCode = e.target.value; populateSubdivisionsAndCities(); renderAll(); });
+    document.getElementById('citySelect').addEventListener('change', e => { state.city = e.target.value; renderAll(); });
+
+    document.querySelectorAll('.act-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.actFilter = chip.dataset.act;
+        document.querySelectorAll('.act-chip').forEach(c => {
+          c.className = c.dataset.act === state.actFilter
+            ? 'act-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-sm transition-smooth'
+            : 'act-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-smooth';
+        });
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.className = b.dataset.tier === state.tier
+            ? 'tier-btn py-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition-smooth'
+            : 'tier-btn py-2.5 rounded-xl text-xs font-semibold text-slate-600 transition-smooth';
+        });
+        renderAll();
+      });
+    });
+    document.getElementById('toggleDrone').addEventListener('change', e => { state.drone = e.target.checked; renderAll(); });
+    document.getElementById('toggleMeds').addEventListener('change', e => { state.meds = e.target.checked; renderAll(); });
+    document.getElementById('toggleCar').addEventListener('change', e => { state.car = e.target.checked; renderAll(); });
+
+    document.getElementById('saveTripQuickBtn').addEventListener('click', () => {
+      const label = activeLocationLabel();
+      if (state.savedTrips.includes(label)) return;
+      if (!isPremium() && state.savedTrips.length >= 2) {
+        alert('The Free plan includes up to 2 saved destinations. Upgrade to Premium for unlimited saved destinations.');
+        openPlans(); return;
+      }
+      state.savedTrips.push(label); saveState(); renderAll();
+    });
+    document.getElementById('addItinBtn').addEventListener('click', () => {
+      const text = document.getElementById('itinTitle').value.trim();
+      const day = parseInt(document.getElementById('itinDay').value, 10) || 1;
+      if (!text) return;
+      if (!isPremium() && state.itinerary.length >= 5) {
+        alert('The Free plan includes up to 5 itinerary items. Upgrade to Premium for unlimited itinerary items.');
+        openPlans(); return;
+      }
+      state.itinerary.push({ day, city: activeCity(), text });
+      document.getElementById('itinTitle').value = '';
+      saveState(); renderAll();
+    });
+    document.getElementById('clearItineraryBtn').addEventListener('click', () => { state.itinerary = []; saveState(); renderAll(); });
+    document.getElementById('postCommBtn').addEventListener('click', () => {
+      const author = document.getElementById('commAuthor').value.trim() || 'Traveler';
+      const rating = Math.min(5, Math.max(1, parseInt(document.getElementById('commRating').value, 10) || 5));
+      const text = document.getElementById('commText').value.trim();
+      if (!text) return;
+      state.community.unshift({ author, city: activeCity(), rating, text });
+      document.getElementById('commText').value = '';
+      saveState(); renderAll();
+    });
+
+    document.getElementById('runAiBtn').addEventListener('click', () => {
+      const vibe = document.getElementById('aiVibe').value;
+      const budget = document.getElementById('aiBudget').value;
+      let days = parseInt(document.getElementById('aiDays').value, 10) || 4;
+      if (!isPremium() && days > 3) {
+        alert('The Free plan supports trip suggestions up to 3 days. Upgrade to Premium for suggestions up to 14 days.');
+        openPlans(); days = 3; document.getElementById('aiDays').value = '3';
+      }
+      days = Math.min(Math.max(days, 1), 14);
+      const match = COUNTRIES_DB.find(c => c.vibe.includes(vibe)) || COUNTRIES_DB[0];
+      state.countryCode = match.code;
+      const subCfg = SUBDIVISIONS[match.code];
+      if (subCfg && subCfg.items.length) {
+        state.subdivisionCode = match.code === 'US' ? 'US-CA' : subCfg.items[0].code;
+        const chosenSub = subCfg.items.find(i => i.code === state.subdivisionCode) || subCfg.items[0];
+        state.city = match.code === 'US' ? 'San Diego' : chosenSub.cities[0];
+      }
+      state.tier = budget === 'luxury' ? 'comfort' : (budget === 'mid' ? 'budget' : 'necessity');
+      populateCountries();
+
+      const bonusIdeas = [
+        'Local neighborhood walk & café hopping',
+        'Optional day trip to nearby parks or towns',
+        'Souvenir shopping & hidden food spots',
+        'Relaxed morning & scenic sunset viewpoint',
+        'Revisit your favorite district before departure'
+      ];
+      state.itinerary = Array.from({ length: days }, (_, i) => {
+        if (i < match.activities.length) {
+          const a = match.activities[i];
+          return { day: i + 1, city: state.city, text: `${a.title} (${a.cat})` };
+        }
+        return { day: i + 1, city: state.city, text: bonusIdeas[(i - match.activities.length) % bonusIdeas.length] };
+      });
+      saveState(); renderAll();
+
+      const box = document.getElementById('aiResultBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h4 class="text-base font-extrabold text-slate-900">Recommended Match: ${match.flag} ${activeLocationLabel()}</h4>
+        <p class="text-sm text-slate-600">${match.culture}</p>
+        <p class="text-xs font-bold text-emerald-700">We updated your destination, set your gear tier to "${state.tier}", and generated a ${state.itinerary.length}-day starter itinerary in the "Build Your Trip" tab.</p>
+      `;
+    });
+
+    document.getElementById('openPlansBtn').addEventListener('click', openPlans);
+    document.getElementById('bannerPlansBtn').addEventListener('click', openPlans);
+    document.getElementById('closePlansBtn').addEventListener('click', closePlans);
+    document.getElementById('chooseFreeBtn').addEventListener('click', () => {
+      state.plan = 'free'; saveState(); renderAll();
+      document.getElementById('planMessage').textContent = 'Free plan selected. You can keep using PackRight Global at no cost.';
+      document.getElementById('planMessage').classList.remove('hidden');
+      document.getElementById('chooseFreeBtn').textContent = 'Free Plan Selected';
+      document.getElementById('choosePremiumBtn').textContent = 'Choose Premium';
+    });
+    document.getElementById('choosePremiumBtn').addEventListener('click', () => {
+      state.plan = 'premium'; saveState(); renderAll();
+      document.getElementById('planMessage').textContent = 'Premium preview enabled. No payment was collected.';
+      document.getElementById('planMessage').classList.remove('hidden');
+      document.getElementById('choosePremiumBtn').textContent = 'Premium Selected';
+      document.getElementById('chooseFreeBtn').textContent = 'Switch to Free';
+    });
+
+    const modal = document.getElementById('exportModal');
+    document.getElementById('openExportBtn').addEventListener('click', () => {
+      const c = currentCountry();
+      const cityRisk = CITY_SAFETY[activeCity()];
+      const packingList = currentPackingList(c.code);
+      const lines = [
+        `PACKRIGHT GLOBAL — TRIP PACKET`,
+        `Destination: ${activeLocationLabel()}`,
+        `City Safety: ${cityRisk ? `${cityRisk.score}/100 — ${cityRisk.note}` : `${c.dangerLevel === 0 ? 'Domestic (Not Rated)' : `Country Level ${c.dangerLevel}`} — ${c.dangerReason}`}`,
+        `Power / Water: ${c.plug} (${c.voltage}) | Tap Water: ${c.tapWaterSafe ? 'Safe' : 'Filter/Bottled'}`,
+        ``,
+        `ITINERARY`,
+        ...state.itinerary.map(i => `Day ${i.day} (${i.city}): ${i.text}`),
+        ``,
+        `GEAR (${c.name.toUpperCase()} · ${state.tier.toUpperCase()})`,
+        ...packingList.map(s => `${state.owned[s.id] ? '[x]' : '[ ]'} ${s.name[state.tier]} — $${s.price[state.tier]}`)
+      ];
+      document.getElementById('exportText').textContent = lines.join('\n');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    });
+    document.getElementById('closeExportBtn').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+    document.getElementById('copyExportBtn').addEventListener('click', () => {
+      const text = document.getElementById('exportText').textContent;
+      const showCopied = () => {
+        const fb = document.getElementById('copyFeedback');
+        fb.classList.remove('opacity-0');
+        setTimeout(() => fb.classList.add('opacity-0'), 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showCopied(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateCountries();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
